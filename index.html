@@ -875,8 +875,20 @@ function setAR3D(state,title,sub,cta,onTap){
 $("#ar3d").addEventListener("message",e=>{ if(e.data==="_apple_ar_quicklook_button_tapped"&&ar3dTap) ar3dTap(); },false);
 $("#ar3d").addEventListener("click",e=>{
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  if(!isIOS){ e.preventDefault(); toast("3D AR은 iPhone(Safari)에서 열려요"); }
+  if(!isIOS){ e.preventDefault(); toast("3D AR은 iPhone(Safari)에서 열려요"); return; }
+  // 웹 카메라가 켜져 있으면 아이폰 AR이 카메라를 못 써서 '증강 현실'이 막힌다 → 넘어가기 전에 끈다
+  stopCam(); arNeedCam=true;
 });
+let arNeedCam=false;
+function stopCam(){ if(arStream){arStream.getTracks().forEach(t=>t.stop());arStream=null;} const v=$("#arVideo"); if(v) v.srcObject=null; $("#arFake").style.display="block"; }
+async function startCam(){
+  if(arStream) return;
+  try{ arStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false}); $("#arVideo").srcObject=arStream; $("#arFake").style.display="none"; }catch(e){ arStream=null; }
+}
+function backFromQL(){ if(arNeedCam && document.visibilityState==="visible" && !$("#ar").classList.contains("hidden")){ arNeedCam=false; setTimeout(startCam,400); } }
+document.addEventListener("visibilitychange",backFromQL);
+window.addEventListener("focus",backFromQL);
+window.addEventListener("pageshow",backFromQL);
 
 /* ================= AR 브리핑 ================= */
 let arStream=null, arTimer=null, arVoiceOn=S.voice, arHist=[];
@@ -892,11 +904,8 @@ async function openAR(){
   avatar($("#arFindAv"),"thinking"); arSetChar("idle"); setAR3D("idle",BRIEF.title,"10:30 디자인컨셉 · 18:00 알바 · 영상 과제 3단계","과제 시작하기",()=>{arPlace();});
   $("#arBar").style.transition="none"; $("#arBar").style.width="0"; requestAnimationFrame(()=>{$("#arBar").style.transition="width 2.2s linear";$("#arBar").style.width="100%";});
   // 카메라
-  $("#arFake").style.display="block";
-  try{
-    arStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
-    $("#arVideo").srcObject=arStream; $("#arFake").style.display="none";
-  }catch(e){ arStream=null; }
+  $("#arFake").style.display="block"; arNeedCam=false;
+  await startCam();
   clearTimeout(arTimer); arTimer=setTimeout(arPlace,2400);
 }
 function arPlace(){
