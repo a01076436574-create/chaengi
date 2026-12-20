@@ -359,7 +359,7 @@ function botRow(text,instant){
   const b=r.querySelector(".bubble");
   return new Promise(res=>{
     if(instant){b.textContent=text;scroll();return res(r);}
-    let i=0;const step=()=>{i=Math.min(text.length,i+2);b.textContent=text.slice(0,i);scroll();if(i<text.length)setTimeout(step,16);else res(r);};step();
+    let i=0;const step=()=>{i=Math.min(text.length,i+4);b.textContent=text.slice(0,i);scroll();if(i<text.length)setTimeout(step,12);else res(r);};step();
   });
 }
 let currentFace="idle";
@@ -421,7 +421,7 @@ async function send(shown,actual){
   const t0=Date.now(); let res;
   try{ res = apiKey ? await askGemini() : demo(content); }
   catch(e){ res={type:"answer",message:"앗, 지금은 답을 가져오지 못했어요.",_err:e.message}; }
-  const wait=Math.max(0,1100-(Date.now()-t0)); await new Promise(r=>setTimeout(r,wait));
+  const wait=Math.max(0,(apiKey?300:900)-(Date.now()-t0)); await new Promise(r=>setTimeout(r,wait));
   $("#typing")?.remove();
   if(res._err){ setState("idle"); await botRow(res.message); const d=document.createElement("div");d.className="err";d.textContent=res._err;$("#msgs").lastElementChild.querySelector(".stack").appendChild(d); history.pop(); }
   else { history.push({role:"model",parts:[{text:JSON.stringify(res)}]}); await render(res); }
@@ -429,21 +429,26 @@ async function send(shown,actual){
 }
 async function askGemini(){
   let lastErr="";
-  for(const model of MODELS){
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
-      method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
-      body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:history.slice(-24),
-        generationConfig:{responseMimeType:"application/json",responseSchema:SCHEMA}})});
-    if(r.ok){const j=await r.json();const txt=j.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";
-      try{return JSON.parse(txt);}catch(e){return {type:"answer",message:txt.slice(0,400)||"음, 다시 한 번 말해 주실래요?"};}}
-    const j=await r.json().catch(()=>({})); lastErr=`${r.status} ${j.error?.message||""}`.trim();
-    if(r.status===400&&/API key/i.test(lastErr)) throw new Error("API 키가 올바르지 않아요. 설정에서 다시 넣어 주세요.");
-    if(r.status===403) throw new Error("이 키로는 Gemini를 쓸 수 없어요. AI Studio에서 키를 다시 확인해 주세요.");
-    if(![404,429,500,503].includes(r.status)) break;
+  const models=[...new Set([store.get("chaengi_model")||MODELS[0],...MODELS])];
+  for(const model of models){
+    for(const think of [true,false]){
+      const gc={responseMimeType:"application/json",responseSchema:SCHEMA,maxOutputTokens:700};
+      if(think) gc.thinkingConfig=/gemini-2\./.test(model)?{thinkingBudget:0}:{thinkingLevel:"minimal"};
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
+        method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
+        body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:history.slice(-12),generationConfig:gc})});
+      if(r.ok){store.set("chaengi_model",model);const j=await r.json();const txt=j.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join("")||"";
+        try{return JSON.parse(txt);}catch(e){return {type:"answer",message:txt.slice(0,400)||"음, 다시 한 번 말해 주실래요?"};}}
+      const j=await r.json().catch(()=>({})); lastErr=`${r.status} ${j.error?.message||""}`.trim();
+      if(r.status===400&&/API key/i.test(lastErr)) throw new Error("API 키가 올바르지 않아요. 설정에서 다시 넣어 주세요.");
+      if(r.status===403) throw new Error("이 키로는 Gemini를 쓸 수 없어요. AI Studio에서 키를 다시 확인해 주세요.");
+      if(r.status===400&&think) continue;   // 이 모델이 생각 끄기 옵션을 모르면 옵션 없이 다시
+      break;
+    }
+    if(!/^(404|429|500|503|400)/.test(lastErr)) break;
   }
   throw new Error(/429/.test(lastErr)?"요청이 너무 많아서 잠깐 쉬어야 해요. 1분 뒤에 다시 해 주세요.":"Gemini 연결 오류: "+lastErr);
 }
-
 /* ================= 체험 모드 (키 없을 때) ================= */
 function demo(t){
   const has=(...w)=>w.some(x=>t.includes(x));
