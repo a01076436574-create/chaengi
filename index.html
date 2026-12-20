@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>챙이 · 믿고 맡길 수 있는 AI 비서</title>
 <meta name="theme-color" content="#F7F5EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="챙이">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -277,6 +281,20 @@ input{font:inherit}
 body.big .bubble,body.big .ar-bubble{font-size:18px}
 body.calm .glow{display:none}
 
+
+/* ---------- 실제 휴대폰: 화면 꽉 채우기 ---------- */
+@media (max-width:540px){
+  html,body{height:100%;background:#F7F5EF}
+  body{display:block;overflow:hidden}
+  #phone{width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
+  .status{height:max(12px,env(safe-area-inset-top));padding:0}
+  .status *{display:none!important}
+  #splash .status{display:none}
+  .tabbar{height:auto;min-height:62px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  #chat .inputbar{margin-bottom:max(12px,env(safe-area-inset-bottom))}
+  .ar-bottom{bottom:max(30px,calc(env(safe-area-inset-bottom) + 14px))}
+  .primary{margin-bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px))}
+}
 </style>
 </head>
 <body>
