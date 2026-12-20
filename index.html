@@ -173,6 +173,108 @@ input{font:inherit}
 .ar3d img{width:44px;height:44px;border-radius:50%;background:var(--sub);object-fit:cover;object-position:50% 12%}
 .ar3d b{display:block;font-size:15px}.ar3d small{font-size:12px;color:var(--gray)}
 .ar3d:after{content:"›";margin-left:auto;font-size:26px;color:var(--deep);line-height:1}
+
+/* ---------- 공통 페이지 ---------- */
+.page-head{padding:10px 24px 4px;display:flex;align-items:center;gap:10px;flex:none}
+.page-head h1{font-size:28px;font-weight:700;letter-spacing:-.4px}
+.page-head .sub{font-size:13px;color:var(--gray)}
+.back-row{padding:6px 12px 0;display:flex;align-items:center;gap:4px;flex:none}
+.back-row b{font-size:19px}
+.scroll{flex:1;overflow-y:auto;min-height:0}
+.sec-t{font-size:13px;font-weight:700;color:var(--gray);margin:18px 28px 8px}
+.group{background:#fff;border:1px solid var(--line);border-radius:20px;margin:0 20px;overflow:hidden}
+.li{display:flex;align-items:center;gap:14px;padding:15px 18px;width:100%;text-align:left}
+.li+.li{border-top:1px solid var(--line)}
+.li .tx{flex:1;min-width:0}
+.li b{display:block;font-size:15px;font-weight:600}
+.li small{font-size:12px;color:var(--gray)}
+.li .chev{color:#A3ABB0;font-size:20px}
+.ico{width:22px;height:22px;flex:none;color:var(--deep)}
+.tg{width:50px;height:30px;border-radius:15px;background:#D9DCDA;position:relative;flex:none;transition:background .2s}
+.tg:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tg.on{background:var(--deep)}.tg.on:after{left:23px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#FDE3E2;color:var(--red);flex:none}
+.badge.g{background:var(--sub);color:var(--deep)}
+.primary{display:block;height:56px;margin:0 24px 26px;border-radius:16px;background:var(--deep);color:#fff;font-size:16px;font-weight:700;flex:none;width:calc(100% - 48px)}
+.primary:active{opacity:.85}
+.text-btn{font-size:14px;color:var(--gray);padding:10px}
+/* ---------- 온보딩 ---------- */
+#splash{background:var(--navy);color:#fff;align-items:center;justify-content:center;text-align:center}
+#splash img{height:260px}
+#splash h1{font-size:40px;font-weight:800;margin-top:6px}
+#splash p{font-size:14px;opacity:.75;margin-top:8px}
+#splash .status{position:absolute;top:0;left:0;right:0;color:#fff}
+.ob-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px 20px;text-align:center;min-height:0}
+.ob-body h2{font-size:24px;font-weight:700;margin-top:18px;letter-spacing:-.3px}
+.ob-body p{font-size:15px;color:var(--gray);margin-top:10px;line-height:1.6}
+.dots{display:flex;gap:6px;margin:22px 0 0;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--line)}
+.dots i.on{width:22px;background:var(--deep)}
+.ob-top{display:flex;justify-content:space-between;align-items:center;padding:4px 14px;flex:none;min-height:44px}
+.ob-title{padding:18px 26px 6px;flex:none}
+.ob-title h2{font-size:25px;font-weight:700;line-height:1.35;letter-spacing:-.4px}
+.ob-title p{font-size:13px;color:var(--gray);margin-top:10px}
+.perm{margin:8px 20px 0;display:flex;flex-direction:column;gap:10px}
+.perm .li{background:#fff;border:1px solid var(--line);border-radius:18px}
+.perm .li+.li{border-top:1px solid var(--line)}
+.pi{width:40px;height:40px;border-radius:50%;background:var(--sub);display:grid;place-items:center;flex:none}
+.field2{margin:0 20px 10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 16px}
+.field2 label{font-size:11px;color:var(--gray)}
+.field2 input{display:block;width:100%;border:0;outline:0;font-size:16px;font-weight:600;background:transparent;margin-top:2px;color:var(--navy)}
+.tt{margin:6px 20px 0;background:var(--sub);border:1px solid var(--mint);border-radius:18px;padding:16px 18px}
+.tt b{font-size:16px;display:flex;gap:8px;align-items:center}
+.tt p{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.55}
+.tt .row3{display:flex;gap:14px;align-items:center;margin-top:12px}
+.tt .row3 .b2{height:40px;padding:0 22px;flex:none}
+.tt .done-list{margin-top:10px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2)}
+.tt .done-list div{display:flex;gap:8px}.tt .done-list em{font-style:normal;color:var(--deep);font-weight:700;width:42px}
+/* ---------- 일정 ---------- */
+.week{display:flex;justify-content:space-between;padding:12px 18px 6px;flex:none}
+.wd{width:44px;padding:8px 0 10px;border-radius:22px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--gray);position:relative}
+.wd b{font-size:18px;color:var(--navy);font-weight:600}
+.wd.sel{background:var(--deep);color:#fff}.wd.sel b{color:#fff}
+.wd.has:after{content:"";position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:var(--deep)}
+.wd.sel.has:after{background:var(--deep)}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;padding:14px 24px 8px}
+.dayhead b{font-size:16px}.dayhead small{font-size:12px;color:var(--gray)}
+.ev{display:flex;gap:14px;margin:0 20px 10px;align-items:flex-start}
+.ev .t{width:42px;font-size:13px;font-weight:700;color:var(--ink2);padding-top:16px;flex:none}
+.ev .c{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;display:flex;gap:12px;align-items:center}
+.ev .bar{width:4px;align-self:stretch;border-radius:2px;background:var(--mint);flex:none}
+.ev .c div{flex:1;min-width:0}
+.ev b{display:block;font-size:15px}.ev small{font-size:12px;color:var(--gray)}
+.ev.k-class .bar{background:var(--mint)}.ev.k-work .bar{background:var(--coral)}.ev.k-team .bar{background:var(--yellow)}.ev.k-new .bar{background:var(--deep)}.ev.k-task .bar{background:var(--navy)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 30px}
+.empty img{height:170px}.empty b{font-size:18px;margin-top:10px}.empty p{font-size:13px;color:var(--gray);margin-top:6px;line-height:1.6}
+.ask-card{margin:8px 20px 16px;background:var(--sub);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;width:calc(100% - 40px);text-align:left}
+.ask-card p{flex:1;font-size:13px;color:var(--ink2);line-height:1.5}
+/* ---------- 할 일 ---------- */
+.fab{margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--deep);color:#fff;font-size:26px;display:grid;place-items:center;line-height:1}
+.filters{display:flex;gap:8px;padding:12px 20px 6px;flex:none}
+.filters button{padding:7px 14px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink2)}
+.filters button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.task{margin:10px 20px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.task .ck{width:24px;height:24px;border-radius:50%;border:2px solid #C9CED1;flex:none;margin-top:1px;display:grid;place-items:center;color:#fff;font-size:13px}
+.task.done .ck{background:var(--deep);border-color:var(--deep)}
+.task .tx{flex:1;min-width:0;text-align:left}
+.task b{display:block;font-size:15px}.task small{font-size:12px;color:var(--gray)}
+.task.done b{text-decoration:line-through;color:var(--gray)}
+.prog{display:flex;align-items:center;gap:10px;margin-top:9px}
+.prog .pb{flex:1;height:6px;border-radius:3px;background:#EDEBE5;overflow:hidden}
+.prog .pb i{display:block;height:100%;background:var(--deep);border-radius:3px}
+.prog em{font-style:normal;font-size:11px;font-weight:700;color:var(--deep);width:30px;text-align:right}
+/* ---------- 챙이 설정 ---------- */
+.preview{margin:10px 20px 0;background:var(--sub);border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center}
+.preview small{font-size:12px;color:var(--gray)}.preview b{display:block;font-size:17px;margin:2px 0}.preview span{font-size:12px;color:var(--ink2)}
+.tone{display:flex;gap:8px;padding:0 20px}
+.tone button{padding:9px 16px;border-radius:18px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:600}
+.tone button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.range{margin:0 20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px 12px}
+.range input{width:100%;accent-color:var(--deep)}
+.range .lb2{display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-top:4px}
+body.big .bubble,body.big .ar-bubble{font-size:18px}
+body.calm .glow{display:none}
+
 </style>
 </head>
 <body>
@@ -181,8 +283,137 @@ input{font:inherit}
   <div class="glow" style="width:260px;height:260px;background:#FFD9C9;top:330px;left:-130px"></div>
   <div class="glow" style="width:340px;height:340px;background:#C9EBDA;bottom:-120px;right:-140px"></div>
 
+
+  <!-- 09 스플래시 -->
+  <section class="screen" id="splash">
+    <div class="status" data-status data-light></div>
+    <img src="assets/idle.gif" alt="챙이">
+    <h1>챙이</h1>
+    <p>바쁜 하루, 먼저 챙겨주는 AI 비서</p>
+  </section>
+
+  <!-- 10 온보딩 · 소개 -->
+  <section class="screen hidden" id="ob1">
+    <div class="status" data-status></div>
+    <div class="ob-top"><span></span><button class="text-btn" data-go="ob4">건너뛰기</button></div>
+    <div class="ob-body">
+      <img src="assets/idle.gif" alt="" style="height:min(300px,36vh)">
+      <h2>안녕하세요, 저는 챙이예요</h2>
+      <p>수업·과제·약속을 기억하고<br>호성님이 잊기 전에 먼저 챙길게요</p>
+      <div class="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <button class="primary" data-go="ob2">다음</button>
+  </section>
+
+  <!-- 11 온보딩 · 두 가지 답 -->
+  <section class="screen hidden" id="ob2">
+    <div class="status" data-status></div>
+    <div class="ob-top"><span></span><button class="text-btn" data-go="ob4">건너뛰기</button></div>
+    <div class="ob-body">
+      <div class="avatar" data-av="thinking" style="--d:64px"></div>
+      <div class="stack" style="width:100%;margin-top:14px;gap:10px;text-align:left;flex:none" id="obChoices">
+        <button class="choice"><span class="lb">A · 요청대로</span><b>오후 3시로 잡기</b><small>수업과 30분 겹쳐요</small></button>
+        <button class="choice"><span class="lb">B · 챙이 제안</span><b>오후 4시 30분으로 잡기</b><small>수업이 끝난 뒤라 겹치지 않아요</small></button>
+      </div>
+      <h2>답은 두 가지로 드려요</h2>
+      <p>요청 그대로의 답과 챙이의 제안 중<br>마음에 드는 쪽을 눌러 보세요</p>
+      <div class="dots"><i></i><i class="on"></i><i></i></div>
+    </div>
+    <button class="primary" data-go="ob3">다음</button>
+  </section>
+
+  <!-- 12 온보딩 · 권한 -->
+  <section class="screen hidden" id="ob3">
+    <div class="status" data-status></div>
+    <div class="ob-top"><button class="icon-btn" data-go="ob2" aria-label="뒤로"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="#1E2A32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9l7 7"/></svg></button></div>
+    <div class="ob-title"><h2>챙이가 일하려면<br>이 권한이 필요해요</h2><p>나중에 설정에서 언제든 바꿀 수 있어요</p></div>
+    <div class="perm scroll" id="permList"></div>
+    <button class="primary" data-go="ob4" style="margin-top:12px">허용하고 시작하기</button>
+  </section>
+
+  <!-- 13 온보딩 · 시간표 연동 -->
+  <section class="screen hidden" id="ob4">
+    <div class="status" data-status></div>
+    <div class="ob-top"><button class="icon-btn" data-go="ob3" aria-label="뒤로"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="#1E2A32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9l7 7"/></svg></button></div>
+    <div class="ob-title"><h2>호성님의 하루를<br>알려 주세요</h2></div>
+    <div class="scroll" style="padding-top:8px">
+      <div class="field2"><label>이름</label><input id="obName" value="김호성" autocomplete="off"></div>
+      <div class="field2"><label>학교 · 학년</label><input id="obSchool" value="안양대학교 · 3학년" autocomplete="off"></div>
+      <div class="tt" id="ttCard"></div>
+      <div style="display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:18px 22px 0">
+        <span class="bubble" style="background:#fff;border:1px solid var(--line);font-size:12px;padding:8px 12px;border-radius:16px">수업 시간은 조용히 할게요</span>
+        <div class="avatar" data-av="idle" style="--d:48px"></div>
+      </div>
+    </div>
+    <button class="primary" id="obDone" style="margin-top:12px">완료</button>
+  </section>
+
+  <!-- 08 일정 -->
+  <section class="screen hidden" id="cal">
+    <div class="status" data-status></div>
+    <div class="page-head"><h1>12월</h1><span class="sub" style="margin-top:8px">2026</span></div>
+    <div class="week" id="week"></div>
+    <div class="scroll" id="calList"></div>
+    <nav class="tabbar" data-tabbar="cal"></nav>
+  </section>
+
+  <!-- 19 할 일 -->
+  <section class="screen hidden" id="todo">
+    <div class="status" data-status></div>
+    <div class="page-head"><div><h1>할 일</h1><div class="sub" id="todoSub"></div></div><button class="fab" id="todoAdd" aria-label="할 일 추가">+</button></div>
+    <div class="filters" id="filters"></div>
+    <div class="scroll" id="todoList" style="padding-bottom:16px"></div>
+    <nav class="tabbar" data-tabbar="todo"></nav>
+  </section>
+
+  <!-- 26 설정 -->
+  <section class="screen hidden" id="set">
+    <div class="status" data-status></div>
+    <div class="page-head"><h1>설정</h1></div>
+    <div class="scroll" style="padding-bottom:20px">
+      <div class="group" style="margin-top:12px"><div class="li"><div class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F8F72" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div class="tx"><b id="setName">김호성</b><small id="setSchool">안양대학교 · 3학년</small></div></div></div>
+      <div class="sec-t">챙이</div>
+      <div class="group">
+        <button class="li" data-go="chset"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><div class="tx"><b>챙이 설정</b><small>말투 · 알림 · 움직임</small></div><span class="chev">›</span></button>
+        <button class="li" id="openKey"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg><div class="tx"><b>Gemini 연결</b><small id="keyState">체험 모드</small></div><span class="chev">›</span></button>
+        <button class="li" data-go="ob4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div class="tx"><b>연결된 캘린더</b><small>학교 시간표 · 수업 5개</small></div><span class="chev">›</span></button>
+      </div>
+      <div class="sec-t">알림</div>
+      <div class="group">
+        <div class="li"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><div class="tx"><b>알림 받기</b></div><button class="tg" data-set="notif" aria-label="알림 받기"></button></div>
+        <div class="li"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div class="tx"><b>수업 중 조용히</b></div><button class="tg" data-set="quiet" aria-label="수업 중 조용히"></button></div>
+      </div>
+      <div class="sec-t">기타</div>
+      <div class="group">
+        <button class="li" id="replayOb"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg><div class="tx"><b>처음 화면 다시 보기</b><small>온보딩부터 다시 시작해요</small></div><span class="chev">›</span></button>
+        <button class="li" id="resetData"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><div class="tx"><b>대화·일정 처음으로</b><small>시연 전에 예시 상태로 되돌려요</small></div><span class="chev">›</span></button>
+      </div>
+    </div>
+    <nav class="tabbar" data-tabbar="set"></nav>
+  </section>
+
+  <!-- 27 챙이 설정 -->
+  <section class="screen hidden" id="chset">
+    <div class="status" data-status></div>
+    <div class="back-row"><button class="icon-btn" data-go="set" aria-label="뒤로"><svg width="11" height="18" viewBox="0 0 11 18" fill="none" stroke="#1E2A32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2 2 9l7 7"/></svg></button><b>챙이 설정</b></div>
+    <div class="scroll" style="padding-bottom:20px">
+      <div class="preview"><div class="avatar" data-av="idle" style="--d:76px"></div><div><small>지금 챙이는</small><b id="toneName">다정하고 간단하게</b><span id="toneSub">말해요 · 하루 알림 5개까지</span></div></div>
+      <div class="sec-t">말투</div>
+      <div class="tone" id="toneBtns"><button data-tone="simple">간단하게</button><button data-tone="detail">자세하게</button><button data-tone="friend">친구처럼</button></div>
+      <div class="sec-t">알림 빈도</div>
+      <div class="range"><input type="range" min="1" max="10" id="freq"><div class="lb2"><span>적게</span><span>많이</span></div></div>
+      <div class="sec-t">보기 편하게 (접근성)</div>
+      <div class="group">
+        <div class="li"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12c3-6 6 6 9 0s6 6 9 0"/></svg><div class="tx"><b>움직임 줄이기</b><small>글자가 한 번에 나오고 배경 효과를 꺼요</small></div><button class="tg" data-set="calm" aria-label="움직임 줄이기"></button></div>
+        <div class="li"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14M12 6v13M9 19h6"/></svg><div class="tx"><b>글자 크게</b><small>말풍선 글자를 120%로</small></div><button class="tg" data-set="big" aria-label="글자 크게"></button></div>
+        <div class="li"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><div class="tx"><b>목소리로 읽어주기</b><small>챙이 답을 소리로 읽어 줘요</small></div><button class="tg" data-set="voice" aria-label="목소리로 읽어주기"></button></div>
+      </div>
+      <button class="primary" style="margin-top:20px;background:var(--sub);color:var(--deep)" id="previewAR">챙이 미리보기 (AR)</button>
+    </div>
+  </section>
+
   <!-- HOME -->
-  <section class="screen" id="home">
+  <section class="screen hidden" id="home">
     <div class="status"><span>9:41</span><span class="icons">
       <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1E2A32"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#1E2A32"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#1E2A32"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#1E2A32"/></svg>
       <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.2 0 4.2.8 5.7 2.2l1.2-1.2C13 1.4 10.6.5 8 .5S3 1.4 1.1 3.2l1.2 1.2C3.8 3 5.8 2.2 8 2.2zm0 3.4c1.3 0 2.4.5 3.3 1.3l1.2-1.2C11.3 4.6 9.7 4 8 4s-3.3.6-4.5 1.7l1.2 1.2C5.6 6.1 6.7 5.6 8 5.6zM8 9l2-2c-.5-.5-1.2-.8-2-.8s-1.5.3-2 .8l2 2z" fill="#1E2A32"/></svg>
@@ -202,13 +433,7 @@ input{font:inherit}
       <input id="homeInput" placeholder="챙이에게 맡겨 보세요" autocomplete="off">
       <button class="send" id="homeSend" aria-label="보내기"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M3 11.5 21 3l-8.5 18-2-7.5z"/></svg></button>
     </div>
-    <nav class="tabbar">
-      <button class="tab on" data-tab="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
-      <button class="tab" data-tab="cal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정</button>
-      <button class="tab" data-tab="chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>챙이</button>
-      <button class="tab" data-tab="todo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m3 7 2 2 4-4M3 16l2 2 4-4M13 7h8M13 16h8"/></svg>할 일</button>
-      <button class="tab" data-tab="set"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>설정</button>
-    </nav>
+    <nav class="tabbar" data-tabbar="home"></nav>
   </section>
 
   <!-- CHAT -->
@@ -276,41 +501,159 @@ input{font:inherit}
 </div>
 
 <script>
-/* ================= 데이터 ================= */
-const QUICK = ["__AR__","내일 오후 3시에 교수님 면담 잡아줘","영상 과제 언제 다 하지? 수요일 마감이야","내일 뭐 있어?","팀플 단톡에 금요일 회의 공지 써줘","오늘 빈 시간 알려줘"];
-const QUICK_LABEL = ["AR 브리핑","일정 잡기","과제 나누기","내일 뭐 있어?","공지 써줘","빈 시간 찾기"];
-const MODELS = ["gemini-3.5-flash-lite","gemini-flash-latest","gemini-2.5-flash"];
 
-const SYSTEM = `너는 "챙이"야. 바쁜 대학생을 위한, 믿고 맡길 수 있는 AI 비서 앱의 캐릭터 비서.
-성격: 먼저 챙김 · 근거를 말함 · 선을 지킴 · 꼼꼼함. 말투는 다정하고 간단한 존댓말. 사용자는 "호성님"이라고 부른다.
+/* ================= 기본 도구 ================= */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800);}
 
-[사용자] 김호성, 안양대학교 영상디자인과 3학년.
-[지금] 2026년 12월 7일 월요일 오전 9시. (내일=12/8 화)
+/* ================= 상태(설정 · 데이터) ================= */
+const SET_DEF={name:"김호성",school:"안양대학교 · 3학년",tone:"simple",freq:5,calm:false,big:false,voice:true,notif:true,quiet:true,perm:{cal:true,noti:true,mic:true,cam:false},tt:false};
+let S=Object.assign({},SET_DEF,JSON.parse(store.get("chaengi_set")||"{}"));
+const saveS=()=>store.set("chaengi_set",JSON.stringify(S));
+const DATA_DEF={
+  events:{
+    "12/7":[{s:"10:30",e:"12:00",t:"디자인컨셉",p:"예술관 301호",k:"class"},{s:"18:00",e:"22:00",t:"카페 알바",p:"정문 앞 카페",k:"work"}],
+    "12/8":[{s:"13:00",e:"14:00",t:"점심 · 팀플 회의",p:"학생회관",k:"team"},{s:"14:00",e:"15:30",t:"3D 컴퓨터그래픽스",p:"본관 504호",k:"class"},{s:"17:30",e:"19:00",t:"일본어 튜터링",p:"도서관 스터디룸",k:"team"}],
+    "12/9":[{s:"10:00",e:"12:00",t:"영상디자인",p:"예술관 204호",k:"class"}],
+    "12/10":[{s:"11:00",e:"13:00",t:"ICT 시대의 기술과 디자인",p:"본관 302호",k:"class"},{s:"18:00",e:"22:00",t:"카페 알바",p:"정문 앞 카페",k:"work"}],
+    "12/11":[{s:"10:00",e:"12:00",t:"메타디자인",p:"예술관 402호",k:"class"},{s:"14:00",e:"15:00",t:"팀플 회의",p:"학생회관 스터디룸",k:"team"}],
+    "12/12":[],"12/6":[]
+  },
+  tasks:[
+    {t:"일본어 히라가나 과제",due:"12/8 21:00",cat:"개인",pct:0,note:"튜터링 톡방 제출"},
+    {t:"영상 과제 · 기생충 타이틀",due:"12/9 23:59",cat:"과제",pct:50,note:"4단계 중 2단계 완료"},
+    {t:"디자인컨셉 프로세스북",due:"12/11 18:00",cat:"팀플",pct:30,note:"팀플 3명"},
+    {t:"메타디자인 기말 GUI",due:"12/21 15:00",cat:"과제",pct:75,note:"발표 7분"}
+  ]
+};
+let D=JSON.parse(store.get("chaengi_data")||"null")||JSON.parse(JSON.stringify(DATA_DEF));
+const saveD=()=>store.set("chaengi_data",JSON.stringify(D));
+const WEEK=[["일",6],["월",7],["화",8],["수",9],["목",10],["금",11],["토",12]];
+const TODAY=7;
+const dday=due=>{const m=String(due).match(/12\/(\d+)/);if(!m)return "";const n=+m[1]-TODAY;return n===0?"D-day":n>0?"D-"+n:"끝남";};
+const nick=()=>{const n=(S.name||"").trim();return (n.length===3?n.slice(1):n||"호성")+"님";};
 
+let apiKey=store.get("chaengi_key")||"";
+let history=[], busy=false, demoStep={};
+
+/* ================= 캐릭터 · 공통 UI ================= */
+const M={idle:[331,12,207,150],thinking:[311,23,207,140],done:[349,13,206,170],confirm:[316,12,193,145]};
+function avatar(el,state){
+  const D2=parseFloat(getComputedStyle(el).getPropertyValue('--d'))||40;
+  const [H,L,R,cy]=M[state]; const s=(D2*0.77)/(R-L);
+  el.innerHTML=`<img src="assets/${state}_s.gif" alt="" style="width:${220*s}px;height:${H*s}px;left:${D2/2-((L+R)/2)*s}px;top:${D2*0.545-cy*s}px">`;
+}
+const STATUS_HTML=light=>`<span>9:41</span><span class="icons"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="${light?'#fff':'#1E2A32'}"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="${light?'#fff':'#1E2A32'}"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="${light?'#fff':'#1E2A32'}"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="${light?'#fff':'#1E2A32'}"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="${light?'#fff':'#1E2A32'}" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8" fill="${light?'#fff':'#1E2A32'}"/></svg></span>`;
+$$("[data-status]").forEach(e=>e.innerHTML=STATUS_HTML(e.hasAttribute("data-light")));
+const TABS=[["home","홈",'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["cal","일정",'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["chat","챙이",'<path d="M4 5h16v11H9l-5 4z"/>'],["todo","할 일",'<path d="m3 7 2 2 4-4M3 16l2 2 4-4M13 7h8M13 16h8"/>'],["set","설정",'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>']];
+$$("[data-tabbar]").forEach(nav=>{const on=nav.dataset.tabbar;nav.innerHTML=TABS.map(([k,l,p])=>`<button class="tab${k===on?' on':''}" data-tab="${k}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</button>`).join("");});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab]"); if(t){const k=t.dataset.tab; if(k==="chat") openChat(); else go(k); return;}
+  const g=e.target.closest("[data-go]"); if(g){go(g.dataset.go);}
+});
+function show(id){$$(".screen").forEach(s=>s.classList.toggle("hidden",s.id!==id));}
+function go(id){
+  if(id==="cal") renderCal(); if(id==="todo") renderTodo(); if(id==="set") renderSet(); if(id==="chset") renderChset(); if(id==="home") renderHome(); if(id==="ob4") renderTT();
+  show(id);
+}
+$$("[data-av]").forEach(e=>avatar(e,e.dataset.av));
+
+/* ================= 온보딩 ================= */
+const PERMS=[["cal","캘린더","일정을 읽고 등록해요",'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],["noti","알림","마감 전에 먼저 알려드려요",'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>'],["mic","마이크","말로 부탁할 수 있어요",'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'],["cam","카메라 (선택)","AR로 챙이를 불러낼 때만 써요",'<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>']];
+function renderPerm(){$("#permList").innerHTML=PERMS.map(([k,t,s,p])=>`<div class="li"><div class="pi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F8F72" stroke-width="1.8" stroke-linecap="round">${p}</svg></div><div class="tx"><b>${t}</b><small>${s}</small></div><button class="tg${S.perm[k]?' on':''}" data-perm="${k}" aria-label="${t}"></button></div>`).join("");}
+$("#permList").addEventListener("click",e=>{const b=e.target.closest("[data-perm]");if(!b)return;S.perm[b.dataset.perm]=!S.perm[b.dataset.perm];saveS();b.classList.toggle("on");});
+$$("#obChoices .choice").forEach(c=>c.onclick=()=>{$$("#obChoices .choice").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");});
+function renderTT(){
+  $("#obName").value=S.name; $("#obSchool").value=S.school;
+  $("#ttCard").innerHTML=S.tt
+    ? `<b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F8F72" stroke-width="2"><path d="m5 12 5 5 9-10"/></svg>시간표를 불러왔어요</b><p>수업 5개 · 월~금 · 수업 시간엔 알림을 줄일게요</p><div class="done-list"><div><em>월</em>디자인컨셉 10:30</div><div><em>화</em>3D 컴퓨터그래픽스 14:00</div><div><em>수</em>영상디자인 10:00</div><div><em>목</em>ICT 시대의 기술과 디자인 11:00</div><div><em>금</em>메타디자인 10:00</div></div>`
+    : `<b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F8F72" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>시간표 가져오기</b><p>에브리타임 · 학교 포털 시간표를 불러오면<br>수업 시간엔 알림을 줄여드려요</p><div class="row3"><button class="b2 pri" id="ttLoad">불러오기</button><button class="text-btn" style="color:var(--deep);font-weight:700" data-go="cal">직접 입력</button></div>`;
+  const l=$("#ttLoad"); if(l) l.onclick=()=>{l.textContent="불러오는 중…";l.disabled=true;setTimeout(()=>{S.tt=true;saveS();renderTT();},900);};
+}
+$("#obDone").onclick=()=>{S.name=$("#obName").value.trim()||"김호성";S.school=$("#obSchool").value.trim();saveS();store.set("chaengi_onboarded","1");go("home");};
+$("#replayOb").onclick=()=>{show("splash");setTimeout(()=>go("ob1"),1500);};
+
+/* ================= 홈 ================= */
+function renderHome(){const h=new Date().getHours();$("#hello").textContent=(h<11?"좋은 아침이에요":h<18?"좋은 오후예요":"좋은 저녁이에요")+", "+nick();}
+
+/* ================= 일정 ================= */
+let selDay=TODAY;
+function renderCal(){
+  $("#week").innerHTML=WEEK.map(([w,d])=>`<button class="wd${d===selDay?' sel':''}${(D.events["12/"+d]||[]).length?' has':''}" data-day="${d}">${w}<b>${d}</b></button>`).join("");
+  const list=(D.events["12/"+selDay]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
+  const w=WEEK.find(x=>x[1]===selDay)[0];
+  let h=`<div class="dayhead"><b>12월 ${selDay}일 ${w}요일${selDay===TODAY?" · 오늘":""}</b><small>일정 ${list.length}개</small></div>`;
+  if(!list.length){h+=`<div class="empty"><img src="assets/idle.gif" alt=""><b>${w}요일은 일정이 없어요</b><p>푹 쉬어도 좋고,<br>미뤄둔 과제를 조금 해 두는 건 어때요?</p></div>`;}
+  else h+=list.map(e=>`<div class="ev k-${e.k||'class'}"><div class="t">${esc(e.s)}</div><div class="c"><span class="bar"></span><div><b>${esc(e.t)}</b><small>${esc(e.p||"")}${e.e?" · ~"+esc(e.e):""}</small></div>${e.k==="new"?'<span class="badge g">NEW</span>':""}</div></div>`).join("");
+  const gap=freeGap(list);
+  h+=`<button class="ask-card" data-ask="${esc(gap?`12월 ${selDay}일 ${gap} 빈 시간에 뭐 하면 좋을까?`:"이번 주 일정 정리해줘")}"><div class="avatar" data-av2="idle" style="--d:44px"></div><p>${gap?`${gap}이 비어 있어요. 이 시간에 뭘 할지 챙이에게 물어볼까요?`:"일정을 추가하거나 바꾸고 싶으면 챙이에게 말해 주세요."}</p></button>`;
+  $("#calList").innerHTML=h; $$("#calList [data-av2]").forEach(e=>avatar(e,"idle"));
+}
+function freeGap(list){const busy=list.map(e=>[+e.s.slice(0,2),+(e.e||e.s).slice(0,2)]);for(let t=13;t<=17;t++){if(!busy.some(([a,b])=>t>=a&&t<b)&&!busy.some(([a,b])=>t+1>a&&t+1<=b))return `오후 ${t-12}시부터`;}return "";}
+$("#week").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b)return;selDay=+b.dataset.day;renderCal();});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ask]");if(a)openChat(a.dataset.ask);});
+
+/* ================= 할 일 ================= */
+let filt="전체";
+function renderTodo(){
+  const cats=["전체","과제","팀플","개인"];
+  $("#filters").innerHTML=cats.map(c=>`<button class="${c===filt?'on':''}" data-f="${c}">${c}</button>`).join("");
+  const order=t=>{const m=String(t.due).match(/12\/(\d+)/);return (t.done?100:0)+(m?+m[1]:50);};
+  const list=D.tasks.map((t,i)=>({...t,i})).filter(t=>filt==="전체"||t.cat===filt).sort((a,b)=>order(a)-order(b));
+  $("#todoSub").textContent=`이번 주 ${D.tasks.length}개 · ${D.tasks.filter(t=>t.done).length}개 완료 · 마감 가까운 순`;
+  $("#todoList").innerHTML=list.length?list.map(t=>`<div class="task${t.done?' done':''}"><button class="ck" data-ck="${t.i}" aria-label="완료 표시">${t.done?"✓":""}</button><button class="tx" data-open="${t.i}"><b>${esc(t.t)}</b><small>${esc(t.due)}${t.note?" · "+esc(t.note):""}</small><div class="prog"><span class="pb"><i style="width:${t.done?100:t.pct}%"></i></span><em>${t.done?100:t.pct}%</em></div></button><span class="badge${t.done?' g':''}">${t.done?"완료":dday(t.due)}</span></div>`).join("")
+    :`<div class="empty"><b>할 일이 없어요</b><p>오른쪽 위 + 를 눌러 챙이에게 맡겨 보세요</p></div>`;
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;renderTodo();}});
+$("#todoList").addEventListener("click",e=>{
+  const c=e.target.closest("[data-ck]"); if(c){const t=D.tasks[+c.dataset.ck];t.done=!t.done;saveD();renderTodo();if(t.done)toast("수고했어요! 하나 끝냈어요");return;}
+  const o=e.target.closest("[data-open]"); if(o){const t=D.tasks[+o.dataset.open];openChat(`"${t.t}" 어떻게 끝내면 좋을까? 마감은 ${t.due}이야`);}
+});
+$("#todoAdd").onclick=()=>openChat("할 일 하나 추가해줘");
+
+/* ================= 설정 ================= */
+function syncToggles(){$$("[data-set]").forEach(b=>b.classList.toggle("on",!!S[b.dataset.set]));document.body.classList.toggle("big",!!S.big);document.body.classList.toggle("calm",!!S.calm);}
+function renderSet(){$("#setName").textContent=S.name;$("#setSchool").textContent=S.school;$("#keyState").textContent=apiKey?"연결됨 · 진짜로 대답해요":"체험 모드 · 키를 넣으면 진짜로 대답해요";syncToggles();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-set]");if(!b)return;const k=b.dataset.set;S[k]=!S[k];saveS();syncToggles();if(k==="voice")toast(S.voice?"목소리로 읽어 줄게요":"읽어주기를 껐어요");});
+const TONE={simple:["다정하고 간단하게","말해요"],detail:["차근차근 자세하게","설명해요"],friend:["친구처럼 편하게","반말로 말해"]};
+function renderChset(){
+  $$("#toneBtns button").forEach(b=>b.classList.toggle("on",b.dataset.tone===S.tone));
+  $("#toneName").textContent=TONE[S.tone][0]; $("#toneSub").textContent=`${TONE[S.tone][1]} · 하루 알림 ${S.freq}개까지`; $("#freq").value=S.freq; syncToggles();
+}
+$("#toneBtns").addEventListener("click",e=>{const b=e.target.closest("[data-tone]");if(!b)return;S.tone=b.dataset.tone;saveS();renderChset();});
+$("#freq").addEventListener("input",e=>{S.freq=+e.target.value;saveS();$("#toneSub").textContent=`${TONE[S.tone][1]} · 하루 알림 ${S.freq}개까지`;});
+$("#previewAR").onclick=()=>openAR();
+$("#resetData").onclick=()=>{D=JSON.parse(JSON.stringify(DATA_DEF));saveD();history=[];demoStep={};$("#msgs").innerHTML="";toast("예시 상태로 되돌렸어요");};
+$("#openKey").onclick=()=>openSheet();
+
+/* ================= 챙이 두뇌 (Gemini) ================= */
+const MODELS=["gemini-3.6-flash","gemini-3.5-flash-lite","gemini-flash-latest","gemini-2.5-flash"];
+function buildSystem(){
+  const ev=WEEK.map(([w,d])=>{const l=(D.events["12/"+d]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));return `- 12/${d} ${w}: ${l.length?l.map(e=>`${e.s}${e.e?"–"+e.e:""} ${e.t}${e.p?"("+e.p+")":""}`).join(" / "):"일정 없음"}`;}).join("\n");
+  const tk=D.tasks.map(t=>`- ${t.t}: 마감 ${t.due}(${dday(t.due)}), ${t.done?"완료":t.pct+"%"}${t.note?", "+t.note:""}`).join("\n");
+  const tone={simple:"다정하고 간단한 존댓말. message는 1~2문장.",detail:"다정한 존댓말로 조금 더 자세하게. message는 2~4문장.",friend:"친한 친구처럼 편한 반말. message는 1~2문장."}[S.tone];
+  return `너는 "챙이"야. 바쁜 대학생을 위한, 믿고 맡길 수 있는 AI 비서 앱의 캐릭터 비서.
+성격: 먼저 챙김 · 근거를 말함 · 선을 지킴 · 꼼꼼함. 말투: ${tone} 사용자는 "${nick()}"이라고 부른다.
+[사용자] ${S.name}, ${S.school}. [지금] 2026년 12월 7일 월요일 오전 9시 (내일=12/8 화).
 [이번 주 일정]
-- 12/7 월: 10:30–12:00 디자인컨셉(예술관 301호) / 14:00–16:00 비어 있음 / 18:00–22:00 카페 알바(정문 앞 카페)
-- 12/8 화: 13:00–14:00 점심·팀플 회의(학생회관) / 14:00–15:30 3D 컴퓨터그래픽스(본관 504호) / 17:30–19:00 일본어 튜터링(도서관 스터디룸)
-- 12/9 수: 10:00–12:00 영상디자인(예술관 204호) / 14:00–16:00 비어 있음
-- 12/10 목: 11:00–13:00 ICT 시대의 기술과 디자인(본관 302호) / 18:00–22:00 카페 알바
-- 12/11 금: 10:00–12:00 메타디자인(예술관 402호) / 14:00–15:00 팀플 회의(학생회관 스터디룸)
-- 12/12 토: 일정 없음
+${ev}
 [할 일]
-- 일본어 히라가나 과제: 12/8 화 21:00 마감(D-1), 0%, 튜터링 톡방 제출
-- 영상 과제(기생충 타이틀 시퀀스, 2D 모션 1분 30초): 12/9 수 23:59 마감(D-2), 4단계 중 2단계 완료(1.스토리보드 정리 ✓, 2.바퀴벌레 키프레임 ✓, 3.타이포·화면 전환, 4.음악 싱크·최종 렌더)
-- 디자인컨셉 프로세스북: 12/11 금 18:00(D-4), 30%, 팀플 3명(박경호·신용민)
-- 메타디자인 기말 GUI: 12/21 월 15:00(D-14), 75%, 발표 7분
+${tk}
 [자주 가는 장소] 연구동 302호(교수님 연구실), 학생회관, 도서관
 
-[일하는 방식] 어떤 부탁이든 아래 type 중 하나로만 답한다. 반드시 JSON 한 개.
-1) "choices" — 일정을 잡거나 바꾸거나 계획을 세울 때처럼 방법이 갈릴 때. 정확히 2개: 첫째 label "A · 요청대로"(사용자가 말한 그대로), 둘째 label "B · 챙이 제안"(겹침·마감·이동 등을 고려한 더 나은 안). 각각 title(짧게)과 reason(근거 한 줄). 요청대로 해도 문제가 없으면 choices 대신 다음 단계로 간다.
-2) "ask" — 꼭 필요한 정보가 빠졌을 때만. options에 2~4개 짧은 선택지.
-3) "confirm" — 일정 등록, 할 일 추가, 메시지 보내기처럼 밖으로 나가는 일을 하기 직전. confirm.title(예: "이대로 등록할까요?"), rows(라벨/값 2~5개), action(버튼 글자, 예: "등록하기"/"보내기"/"추가하기"). 메시지 초안이면 confirm.draft에 보낼 글 전문.
-4) "done" — 사용자가 승인한 직후. 한 일과 다음 알림을 알려 준다. done.title, done.sub.
-5) "answer" — 질문에 답하거나 정보를 보여 줄 때. 일정/할 일 목록이면 card(title, items[time,title,sub], note)를 함께 쓴다. 이어서 할 만한 부탁을 followups에 1~3개(사용자가 말할 문장으로).
-규칙: message는 1~2문장, 근거가 있으면 숫자로. 승인 없이 이미 했다고 말하지 않는다. 사용자가 "A로 할게", "B로 할게"라고 하면 그 안으로 진행하고 빠진 정보가 있으면 ask, 없으면 confirm. "등록하기/보내기/추가하기" 같은 승인을 받으면 done. 승인된 내용은 이후 대화에서 이미 된 것으로 기억한다.
+[답하는 법] 반드시 JSON 객체 하나만. type은 아래 중 하나.
+1) "choices": 일정을 잡거나 바꾸거나 계획을 세울 때 방법이 갈리면. 정확히 2개 — 첫째 label "A · 요청대로", 둘째 label "B · 챙이 제안". 각각 짧은 title과 근거 한 줄 reason. 요청대로 해도 문제없으면 choices 없이 다음 단계로.
+2) "ask": 꼭 필요한 정보가 빠졌을 때만. options에 짧은 선택지 2~4개.
+3) "confirm": 일정 등록·할 일 추가·메시지 보내기처럼 밖으로 나가는 일 직전. confirm.title, rows(라벨/값 2~5개), action(버튼 글자). 메시지 초안이면 confirm.draft에 전문.
+4) "done": 사용자가 승인한 직후. done.title, done.sub. 일정이면 add={kind:"event",date:"12/8",start:"16:30",end:"17:00",title,place}, 할 일이면 add={kind:"task",title,due:"12/11 18:00",cat:"과제|팀플|개인"}.
+5) "answer": 질문에 답할 때. 일정·할 일 목록을 보여 줄 때만 card(title, items[time,title,sub], note). 이어서 할 만한 부탁이 분명할 때만 followups 1~2개.
+규칙: 사용자가 방금 한 말에만 답한다. 묻지 않은 이야기를 덧붙이지 않는다. 필요 없는 필드는 아예 넣지 않는다. message에는 코드·JSON·마크다운·이모지 목록을 쓰지 않고 자연스러운 한국어 문장만 쓴다. 승인 없이 이미 했다고 말하지 않는다. "A로 할게/B로 할게"면 그 안으로 진행(빠진 정보가 있으면 ask, 없으면 confirm). "승인:"으로 시작하면 done.
 챙이는 만능 비서라 공부·생활·일반 질문에도 짧게 answer로 답한다. 위험하거나 개인정보를 요구하는 부탁은 정중히 거절한다.`;
-
-const SCHEMA = {type:"OBJECT",properties:{
+}
+const SCHEMA={type:"OBJECT",properties:{
   type:{type:"STRING",enum:["answer","choices","ask","confirm","done"]},
   message:{type:"STRING"},
   card:{type:"OBJECT",properties:{title:{type:"STRING"},items:{type:"ARRAY",items:{type:"OBJECT",properties:{time:{type:"STRING"},title:{type:"STRING"},sub:{type:"STRING"}},required:["title"]}},note:{type:"STRING"}}},
@@ -318,199 +661,189 @@ const SCHEMA = {type:"OBJECT",properties:{
   options:{type:"ARRAY",items:{type:"STRING"}},
   confirm:{type:"OBJECT",properties:{title:{type:"STRING"},rows:{type:"ARRAY",items:{type:"OBJECT",properties:{label:{type:"STRING"},value:{type:"STRING"}},required:["label","value"]}},draft:{type:"STRING"},action:{type:"STRING"}}},
   done:{type:"OBJECT",properties:{title:{type:"STRING"},sub:{type:"STRING"}}},
+  add:{type:"OBJECT",properties:{kind:{type:"STRING",enum:["event","task"]},date:{type:"STRING"},start:{type:"STRING"},end:{type:"STRING"},title:{type:"STRING"},place:{type:"STRING"},due:{type:"STRING"},cat:{type:"STRING"}}},
   followups:{type:"ARRAY",items:{type:"STRING"}}
 },required:["type","message"]};
-
-/* ================= 상태 ================= */
-const $=s=>document.querySelector(s);
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-let apiKey=store.get("chaengi_key")||"";
-let history=[];      // Gemini contents
-let busy=false;
-let demoStep={};
-
-/* ================= 캐릭터 ================= */
-const M={idle:[331,12,207,150],thinking:[311,23,207,140],done:[349,13,206,170],confirm:[316,12,193,145]};
-function avatar(el,state){
-  const D=parseFloat(getComputedStyle(el).getPropertyValue('--d'))||40;
-  const [H,L,R,cy]=M[state]; const s=(D*0.77)/(R-L);
-  el.innerHTML=`<img src="assets/${state}_s.gif" alt="" style="width:${220*s}px;height:${H*s}px;left:${D/2-((L+R)/2)*s}px;top:${D*0.545-cy*s}px">`;
+function parseReply(txt){
+  if(!txt) return null;
+  const tryP=s=>{try{return JSON.parse(s)}catch(e){return null}};
+  let o=tryP(txt); if(!o){const t=txt.replace(/```(json)?/g,"");const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a>=0&&b>a)o=tryP(t.slice(a,b+1));}
+  if(!o||typeof o!=="object") return null;
+  if(!["answer","choices","ask","confirm","done"].includes(o.type)) o.type="answer";
+  o.message=String(o.message||"").replace(/```[\s\S]*?```/g,"").replace(/[{}\[\]`]/g,"").trim().slice(0,320)||"네, 알겠어요.";
+  if(o.type==="choices"&&!(Array.isArray(o.choices)&&o.choices.length>=2)) o.type="answer";
+  if(o.type==="ask"&&!(Array.isArray(o.options)&&o.options.length)) o.type="answer";
+  if(o.type==="confirm"&&!o.confirm) o.type="answer";
+  if(o.followups) o.followups=o.followups.filter(f=>typeof f==="string"&&f.length<40).slice(0,2);
+  return o;
 }
+async function callModel(model,hist,think,maxTok){
+  const gc={responseMimeType:"application/json",responseSchema:SCHEMA,maxOutputTokens:maxTok};
+  if(think) gc.thinkingConfig=/gemini-2\./.test(model)?{thinkingBudget:0}:{thinkingLevel:"minimal"};
+  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
+    body:JSON.stringify({systemInstruction:{parts:[{text:buildSystem()}]},contents:hist.slice(-12),generationConfig:gc})});
+}
+async function askGemini(hist){
+  hist=hist||history; let lastErr="";
+  const models=[...new Set([store.get("chaengi_model2")||MODELS[0],...MODELS])];
+  for(const model of models){
+    for(const [think,tok] of [[true,1500],[false,2500]]){
+      let r; try{ r=await callModel(model,hist,think,tok); }catch(e){ throw new Error("인터넷 연결을 확인해 주세요."); }
+      if(r.ok){
+        const j=await r.json(); const txt=j.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join("")||"";
+        const o=parseReply(txt); if(o){store.set("chaengi_model2",model);return o;}
+        lastErr="parse"; continue;            // 답이 잘리면 한 번 더 넉넉하게
+      }
+      const j=await r.json().catch(()=>({})); lastErr=`${r.status} ${j.error?.message||""}`.trim();
+      if(r.status===400&&/API key/i.test(lastErr)) throw new Error("API 키가 올바르지 않아요. 설정 → Gemini 연결에서 다시 넣어 주세요.");
+      if(r.status===403) throw new Error("이 키로는 Gemini를 쓸 수 없어요. AI Studio에서 키를 다시 확인해 주세요.");
+      if(r.status===400&&think) continue;
+      break;
+    }
+    if(lastErr!=="parse"&&!/^(404|429|500|503|400)/.test(lastErr)) break;
+  }
+  if(lastErr==="parse") return {type:"answer",message:"음, 제가 말을 잘 정리하지 못했어요. 다시 한 번 말해 주실래요?"};
+  throw new Error(/429/.test(lastErr)?"요청이 몰려서 잠깐 쉬어야 해요. 1분 뒤에 다시 해 주세요.":"Gemini 연결 오류: "+lastErr);
+}
+function applyAdd(a){
+  if(!a||!a.kind) return;
+  if(a.kind==="event"&&a.title){const d=(String(a.date||"").match(/12\/\d+/)||["12/8"])[0];(D.events[d]=D.events[d]||[]).push({s:a.start||"09:00",e:a.end||"",t:a.title,p:a.place||"",k:"new"});}
+  if(a.kind==="task"&&a.title){D.tasks.push({t:a.title,due:a.due||"12/11 18:00",cat:["과제","팀플","개인"].includes(a.cat)?a.cat:"과제",pct:0,note:"챙이가 추가함"});}
+  saveD();
+}
+
+/* ================= 체험 모드 ================= */
+function demo(t){
+  const has=(...w)=>w.some(x=>t.includes(x));
+  if(has("승인")){
+    if(demoStep.kind==="msg") return {type:"done",message:"디자인컨셉 팀 단톡에 보냈어요. 답장이 오면 바로 알려 드릴게요.",done:{title:"공지를 보냈어요",sub:"디자인컨셉 팀 단톡 (3명)"}};
+    if(demoStep.kind==="task") return {type:"done",message:"캘린더에 넣었어요. 시작 10분 전에 알려 드릴게요.",done:{title:"영상 과제 시간을 잡았어요",sub:"오늘 14:00 3단계 · 내일 19:00 4단계"},add:{kind:"event",date:"12/7",start:"14:00",end:"16:00",title:"영상 과제 3단계",place:"도서관"},_add2:{kind:"event",date:"12/8",start:"19:00",end:"21:00",title:"영상 과제 4단계",place:"도서관"}};
+    if(demoStep.kind==="todo") return {type:"done",message:"할 일에 넣었어요. 목요일 저녁에 한 번 더 알려 드릴게요.",done:{title:"프로세스북 초안을 추가했어요",sub:"12월 11일 금 18:00 마감"},add:{kind:"task",title:"프로세스북 초안",due:"12/11 18:00",cat:"팀플"}};
+    return {type:"done",message:"캘린더에 넣었어요. 4시에 면담 자료 챙기라고 알려 드릴게요.",done:{title:"내일 오후 4:30 교수님 면담",sub:"연구동 302호 · 30분 전 알림"},add:{kind:"event",date:"12/8",start:"16:30",end:"17:00",title:"교수님 면담",place:"연구동 302호"},followups:["내일 뭐 있어?"]};
+  }
+  if(has("면담")){demoStep.kind="meet";return {type:"choices",message:"3시는 3D 수업과 30분 겹쳐요. 두 가지로 준비했어요.",choices:[{label:"A · 요청대로",title:"오후 3시로 잡기",reason:"3D 컴퓨터그래픽스 수업과 30분 겹쳐요"},{label:"B · 챙이 제안",title:"오후 4시 30분으로 잡기",reason:"수업이 끝난 뒤라 겹치는 일정이 없어요"}]};}
+  if(has("A로 할게")&&demoStep.kind==="meet") return {type:"choices",message:"3시는 수업과 겹쳐서 늦을 수 있어요. 그래도 3시로 잡을까요?",choices:[{label:"A · 요청대로",title:"그래도 3시로",reason:"수업 중간에 나와야 해요"},{label:"B · 챙이 제안",title:"4시 30분으로 바꾸기",reason:"수업 끝나고 바로 갈 수 있어요"}]};
+  if(has("B로 할게")&&demoStep.kind==="meet") return {type:"ask",message:"좋아요, 내일 오후 4시 30분으로 할게요. 어디서 만나요?",options:["연구동 302호","교수님 연구실","온라인(줌)"]};
+  if(demoStep.kind==="meet"&&has("302","연구실","온라인","줌")) return {type:"confirm",message:"이대로 등록할까요? 밖으로 나가는 일이라 먼저 물어볼게요.",confirm:{title:"이대로 등록할까요?",rows:[{label:"일정",value:"교수님 면담"},{label:"날짜",value:"12월 8일 화요일"},{label:"시간",value:"오후 4시 30분"},{label:"장소",value:t}],action:"등록하기"}};
+  if(has("과제")&&has("다 하지","나눠","언제","어떻게")){demoStep.kind="task";return {type:"choices",message:"남은 건 두 단계예요. 오늘 저녁 6시에 알바가 있어서 두 가지로 준비했어요.",choices:[{label:"A · 요청대로",title:"오늘 한 번에 끝내기",reason:"6시간 필요 · 저녁 알바와 겹쳐요"},{label:"B · 챙이 제안",title:"오늘 3단계, 내일 4단계",reason:"하루 2시간씩 · 마감 전날 끝나요"}]};}
+  if(demoStep.kind==="task"&&has("B로 할게","A로 할게")) return {type:"confirm",message:"이렇게 나눠 둘게요. 시간을 캘린더에 넣을까요?",confirm:{title:"과제 시간을 잡을까요?",rows:[{label:"오늘 14:00",value:"3단계 · 타이포·화면 전환"},{label:"내일 19:00",value:"4단계 · 음악 싱크·렌더"},{label:"마감",value:"12월 9일 수 23:59"}],action:"등록하기"}};
+  if(has("추가","넣어")){demoStep.kind="todo";return {type:"confirm",message:"이 할 일을 추가할까요?",confirm:{title:"할 일에 추가할까요?",rows:[{label:"할 일",value:"프로세스북 초안"},{label:"마감",value:"12월 11일 금 18:00"},{label:"분류",value:"팀플"}],action:"추가하기"}};}
+  if(has("내일")){const l=D.events["12/8"]||[];return {type:"answer",message:`내일은 일정이 ${l.length}개예요. 1시부터 쉬는 틈이 거의 없어서, 히라가나 과제는 오늘 미리 해 두면 좋아요.`,card:{title:`12월 8일 화요일 · 일정 ${l.length}개`,items:l.slice().sort((a,b)=>a.s.localeCompare(b.s)).map(e=>({time:e.s,title:e.t,sub:e.p})),note:"히라가나 과제 마감 · 밤 9시"}};}
+  if(has("공지","단톡")){demoStep.kind="msg";return {type:"confirm",message:"이렇게 써 봤어요. 밖으로 나가는 메시지라 보내기 전에 꼭 확인해 주세요.",confirm:{title:"이대로 보낼까요?",rows:[{label:"받는 곳",value:"디자인컨셉 팀 단톡 (3명)"}],draft:"금요일(12/11) 오후 2시, 학생회관 스터디룸에서 팀플 회의해요! 프로세스북 초안 각자 챙겨 와 주세요.",action:"보내기"}};}
+  if(has("빈 시간","비어")) return {type:"answer",message:"오늘은 오후 2시부터 4시까지 비어 있어요. 영상 과제 3단계를 하기 딱 좋아요.",card:{title:"12월 7일 월요일 · 오늘",items:[{time:"10:30",title:"디자인컨셉",sub:"예술관 301호"},{time:"14:00",title:"비어 있음 (2시간)",sub:"영상 과제 3단계 추천"},{time:"18:00",title:"카페 알바",sub:"정문 앞 카페"}]},followups:["영상 과제 언제 다 하지? 수요일 마감이야"]};
+  return {type:"answer",message:"지금은 체험 모드라 정해진 부탁만 할 수 있어요. 설정 → Gemini 연결에서 키를 넣으면 무엇이든 답해 드릴게요.",followups:["내일 뭐 있어?","오늘 빈 시간 알려줘"]};
+}
+
+/* ================= 대화 화면 ================= */
+const QUICK=[["AR 브리핑","__AR__"],["일정 잡기","내일 오후 3시에 교수님 면담 잡아줘"],["과제 나누기","영상 과제 언제 다 하지? 수요일 마감이야"],["내일 뭐 있어?","내일 뭐 있어?"],["공지 써줘","팀플 단톡에 금요일 회의 공지 써줘"],["빈 시간 찾기","오늘 빈 시간 알려줘"]];
+$$("[data-chips]").forEach(box=>{box.innerHTML=QUICK.map(([l,q])=>`<button class="chip" data-q="${esc(q)}">${l}</button>`).join("");});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-q]");if(!c)return;const q=c.dataset.q;if(q==="__AR__")return openAR();if(c.closest("#chat"))send(q);else openChat(q);});
 const ST={idle:["대기 중","#34B27B"],thinking:["생각 중","#FFC24B"],confirm:["확인 요청","#FF8A65"],done:["완료","#34B27B"]};
 function setState(s){avatar($("#headAv"),s);$("#stTxt").textContent=ST[s][0];$("#stDot").style.background=ST[s][1];}
-
-/* ================= 화면 ================= */
-function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("hidden",s.id!==id));}
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800);}
-function openChat(text){show("chat");if(!$("#msgs").children.length) greet();setTimeout(()=>{ if(text) send(text); else $("#chatInput").focus();},250);}
-function greet(){
-  const m=$("#msgs"); m.innerHTML=`<div class="day">오늘 · 12월 7일 월요일</div>`;
-  setState("idle"); botRow(`안녕하세요, 호성님. 무엇을 챙겨 드릴까요?`,true);
-  $("#demoTag").style.display=apiKey?"none":"block";
-}
-function scroll(){const m=$("#msgs");requestAnimationFrame(()=>m.scrollTop=m.scrollHeight);}
-function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-
-function userRow(t){const r=document.createElement("div");r.className="row me";r.innerHTML=`<div class="bubble">${esc(t)}</div>`;$("#msgs").appendChild(r);scroll();}
+let currentFace="idle";
+function openChat(text){show("chat");if(!$("#msgs").children.length)greet();setTimeout(()=>{if(text)send(text);},250);}
+function greet(){$("#msgs").innerHTML=`<div class="day">오늘 · 12월 7일 월요일</div>`;currentFace="idle";setState("idle");botRow(`안녕하세요, ${nick()}. 무엇을 챙겨 드릴까요?`,true);$("#demoTag").style.display=apiKey?"none":"block";}
+function scrollDown(){const m=$("#msgs");requestAnimationFrame(()=>m.scrollTop=m.scrollHeight);}
+function userRow(t){const r=document.createElement("div");r.className="row me";r.innerHTML=`<div class="bubble">${esc(t)}</div>`;$("#msgs").appendChild(r);scrollDown();}
+function speakChat(t){if(!S.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=1.08;speechSynthesis.speak(u);}catch(e){}}
 function botRow(text,instant){
   const r=document.createElement("div");r.className="row bot";
   r.innerHTML=`<div class="avatar" style="--d:38px"></div><div class="stack"><div class="bubble"></div></div>`;
   $("#msgs").appendChild(r); avatar(r.querySelector(".avatar"),currentFace);
   const b=r.querySelector(".bubble");
   return new Promise(res=>{
-    if(instant){b.textContent=text;scroll();return res(r);}
-    let i=0;const step=()=>{i=Math.min(text.length,i+4);b.textContent=text.slice(0,i);scroll();if(i<text.length)setTimeout(step,12);else res(r);};step();
+    if(instant||S.calm){b.textContent=text;scrollDown();return res(r);}
+    let i=0;const step=()=>{i=Math.min(text.length,i+4);b.textContent=text.slice(0,i);scrollDown();if(i<text.length)setTimeout(step,12);else res(r);};step();
   });
 }
-let currentFace="idle";
-function typingRow(){
-  const r=document.createElement("div");r.className="row bot";r.id="typing";
-  r.innerHTML=`<div class="avatar" style="--d:38px"></div><div class="bubble typing"><span></span><span></span><span></span><em>일정과 할 일을 확인하는 중</em></div>`;
-  $("#msgs").appendChild(r);avatar(r.querySelector(".avatar"),"thinking");scroll();
-}
-
-/* ================= 응답 그리기 ================= */
+function typingRow(){const r=document.createElement("div");r.className="row bot";r.id="typing";r.innerHTML=`<div class="avatar" style="--d:38px"></div><div class="bubble typing"><span></span><span></span><span></span><em>일정과 할 일을 확인하는 중</em></div>`;$("#msgs").appendChild(r);avatar(r.querySelector(".avatar"),"thinking");scrollDown();}
 const faceOf=t=>({choices:"idle",ask:"confirm",confirm:"confirm",done:"done",answer:"idle"}[t]||"idle");
 async function render(res){
   currentFace=faceOf(res.type); setState(currentFace);
-  const row=await botRow(res.message||"");
+  const row=await botRow(res.message||""); speakChat(res.message||"");
   const st=row.querySelector(".stack");
-  const add=html=>{const d=document.createElement("div");d.innerHTML=html;const el=d.firstElementChild;st.appendChild(el);scroll();return el;};
-  if(res.card&&res.card.items&&res.card.items.length){
-    add(`<div class="card">${res.card.title?`<h4>${esc(res.card.title)}</h4>`:""}${res.card.items.map(i=>`<div class="item"><div class="t">${esc(i.time||"·")}</div><div><b>${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:""}</div></div>`).join("")}${res.card.note?`<div class="note">${esc(res.card.note)}</div>`:""}</div>`);
+  const add=html=>{const d=document.createElement("div");d.innerHTML=html;const el=d.firstElementChild;st.appendChild(el);scrollDown();return el;};
+  if(res.card&&Array.isArray(res.card.items)&&res.card.items.length){
+    add(`<div class="card">${res.card.title?`<h4>${esc(res.card.title)}</h4>`:""}${res.card.items.slice(0,6).map(i=>`<div class="item"><div class="t">${esc(i.time||"·")}</div><div><b>${esc(i.title)}</b>${i.sub?`<small>${esc(i.sub)}</small>`:""}</div></div>`).join("")}${res.card.note?`<div class="note">${esc(res.card.note)}</div>`:""}</div>`);
   }
-  if(res.type==="choices"&&res.choices){
+  if(res.type==="choices"){
     const wrap=add(`<div class="stack" style="gap:10px"></div>`);
     res.choices.slice(0,2).forEach((c,i)=>{
       const btn=document.createElement("button");btn.className="choice";btn.style.animationDelay=(i*.08)+"s";
-      btn.innerHTML=`<span class="lb">${esc(c.label||(i?"B · 챙이 제안":"A · 요청대로"))}</span><b>${esc(c.title)}</b><small>${esc(c.reason)}</small>`;
-      btn.onclick=()=>{ if(busy) return; wrap.querySelectorAll(".choice").forEach(x=>x.disabled=true); btn.classList.add("sel");
-        const ab=i?"B":"A"; setTimeout(()=>send(`${ab}로 할게`,`${ab}로 할게 (${c.title})`),450); };
+      btn.innerHTML=`<span class="lb">${i?"B · 챙이 제안":"A · 요청대로"}</span><b>${esc(c.title)}</b><small>${esc(c.reason)}</small>`;
+      btn.onclick=()=>{if(busy)return;wrap.querySelectorAll(".choice").forEach(x=>x.disabled=true);btn.classList.add("sel");const ab=i?"B":"A";setTimeout(()=>send(`${ab}로 할게`,`${ab}로 할게 (${c.title})`),450);};
       wrap.appendChild(btn);
     });
   }
-  if(res.type==="ask"&&res.options){
+  if(res.type==="ask"){
     const wrap=add(`<div class="opts"></div>`);
-    res.options.slice(0,4).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;
-      b.onclick=()=>{if(busy)return;wrap.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("sel");setTimeout(()=>send(o),350);};wrap.appendChild(b);});
+    res.options.slice(0,4).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>{if(busy)return;wrap.querySelectorAll(".opt").forEach(x=>x.disabled=true);b.classList.add("sel");setTimeout(()=>send(o),350);};wrap.appendChild(b);});
   }
-  if(res.type==="confirm"&&res.confirm){
+  if(res.type==="confirm"){
     const c=res.confirm;
-    const el=add(`<div class="card confirm"><div class="lab">확인 요청</div><h3>${esc(c.title||"이대로 진행할까요?")}</h3>${(c.rows||[]).map(r=>`<div class="kv"><span>${esc(r.label)}</span><b>${esc(r.value)}</b></div>`).join("")}${c.draft?`<div class="msgbody">${esc(c.draft)}</div>`:""}<div class="btns"><button class="b2 sec">수정</button><button class="b2 pri">${esc(c.action||"확인")}</button></div></div>`);
+    const el=add(`<div class="card confirm"><div class="lab">확인 요청</div><h3>${esc(c.title||"이대로 진행할까요?")}</h3>${(c.rows||[]).slice(0,6).map(r=>`<div class="kv"><span>${esc(r.label)}</span><b>${esc(r.value)}</b></div>`).join("")}${c.draft?`<div class="msgbody">${esc(c.draft)}</div>`:""}<div class="btns"><button class="b2 sec">수정</button><button class="b2 pri">${esc(c.action||"확인")}</button></div></div>`);
     const [fix,ok]=el.querySelectorAll("button");
     ok.onclick=()=>{if(busy)return;fix.disabled=ok.disabled=true;send(c.action||"확인","승인: "+(c.action||"확인"));};
     fix.onclick=()=>{if(busy)return;fix.disabled=ok.disabled=true;$("#chatInput").placeholder="어떻게 바꿀까요?";$("#chatInput").focus();};
   }
-  if(res.type==="done"&&res.done){
-    add(`<div class="card done"><div class="lab ok">완료</div><h3 style="font-size:17px">${esc(res.done.title)}</h3>${res.done.sub?`<div style="font-size:13px;color:#6B7780">${esc(res.done.sub)}</div>`:""}</div>`);
+  if(res.type==="done"){
+    if(res.add) applyAdd(res.add); if(res._add2) applyAdd(res._add2);
+    const d=res.done||{title:"완료했어요"};
+    const el=add(`<div class="card done"><div class="lab ok">완료</div><h3 style="font-size:17px">${esc(d.title)}</h3>${d.sub?`<div style="font-size:13px;color:#6B7780">${esc(d.sub)}</div>`:""}${res.add?`<div class="btns" style="margin-top:2px"><button class="b2 sec" style="flex:1">${res.add.kind==="task"?"할 일에서 보기":"일정에서 보기"}</button></div>`:""}</div>`);
+    const b=el.querySelector("button"); if(b) b.onclick=()=>{ if(res.add.kind==="task") go("todo"); else {const m=String(res.add.date||"").match(/12\/(\d+)/); selDay=m?+m[1]:TODAY; go("cal");} };
   }
   if(res.followups&&res.followups.length&&res.type!=="ask"){
     const wrap=add(`<div class="follow"></div>`);
-    res.followups.slice(0,3).forEach(f=>{const b=document.createElement("button");b.className="opt";b.textContent=f;b.onclick=()=>{if(!busy){wrap.remove();send(f);}};wrap.appendChild(b);});
+    res.followups.forEach(f=>{const b=document.createElement("button");b.className="opt";b.textContent=f;b.onclick=()=>{if(!busy){wrap.remove();send(f);}};wrap.appendChild(b);});
   }
-  scroll();
+  scrollDown();
 }
-
-/* ================= 보내기 ================= */
 async function send(shown,actual){
   const text=(shown||"").trim(); if(!text||busy) return;
   busy=true; userRow(text); $("#chatInput").value=""; $("#chatInput").placeholder="챙이에게 맡겨 보세요"; updSend();
-  const content=actual||text;
-  history.push({role:"user",parts:[{text:content}]});
+  history.push({role:"user",parts:[{text:actual||text}]});
   setState("thinking"); typingRow();
-  const t0=Date.now(); let res;
-  try{ res = apiKey ? await askGemini() : demo(content); }
-  catch(e){ res={type:"answer",message:"앗, 지금은 답을 가져오지 못했어요.",_err:e.message}; }
-  const wait=Math.max(0,(apiKey?300:900)-(Date.now()-t0)); await new Promise(r=>setTimeout(r,wait));
+  const t0=Date.now(); let res, err="";
+  try{ res=apiKey?await askGemini():demo(actual||text); }catch(e){ err=e.message; }
+  await new Promise(r=>setTimeout(r,Math.max(0,(apiKey?300:900)-(Date.now()-t0))));
   $("#typing")?.remove();
-  if(res._err){ setState("idle"); await botRow(res.message); const d=document.createElement("div");d.className="err";d.textContent=res._err;$("#msgs").lastElementChild.querySelector(".stack").appendChild(d); history.pop(); }
-  else { history.push({role:"model",parts:[{text:JSON.stringify(res)}]}); await render(res); }
+  if(err){ currentFace="idle"; setState("idle"); const row=await botRow("앗, 지금은 답을 가져오지 못했어요."); const d=document.createElement("div");d.className="err";d.textContent=err;row.querySelector(".stack").appendChild(d); history.pop(); }
+  else { history.push({role:"model",parts:[{text:JSON.stringify({type:res.type,message:res.message})}]}); await render(res); }
   busy=false;
 }
-async function askGemini(){
-  let lastErr="";
-  const models=[...new Set([store.get("chaengi_model")||MODELS[0],...MODELS])];
-  for(const model of models){
-    for(const think of [true,false]){
-      const gc={responseMimeType:"application/json",responseSchema:SCHEMA,maxOutputTokens:700};
-      if(think) gc.thinkingConfig=/gemini-2\./.test(model)?{thinkingBudget:0}:{thinkingLevel:"minimal"};
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
-        method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
-        body:JSON.stringify({systemInstruction:{parts:[{text:SYSTEM}]},contents:history.slice(-12),generationConfig:gc})});
-      if(r.ok){store.set("chaengi_model",model);const j=await r.json();const txt=j.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||"").join("")||"";
-        try{return JSON.parse(txt);}catch(e){return {type:"answer",message:txt.slice(0,400)||"음, 다시 한 번 말해 주실래요?"};}}
-      const j=await r.json().catch(()=>({})); lastErr=`${r.status} ${j.error?.message||""}`.trim();
-      if(r.status===400&&/API key/i.test(lastErr)) throw new Error("API 키가 올바르지 않아요. 설정에서 다시 넣어 주세요.");
-      if(r.status===403) throw new Error("이 키로는 Gemini를 쓸 수 없어요. AI Studio에서 키를 다시 확인해 주세요.");
-      if(r.status===400&&think) continue;   // 이 모델이 생각 끄기 옵션을 모르면 옵션 없이 다시
-      break;
-    }
-    if(!/^(404|429|500|503|400)/.test(lastErr)) break;
-  }
-  throw new Error(/429/.test(lastErr)?"요청이 너무 많아서 잠깐 쉬어야 해요. 1분 뒤에 다시 해 주세요.":"Gemini 연결 오류: "+lastErr);
-}
-/* ================= 체험 모드 (키 없을 때) ================= */
-function demo(t){
-  const has=(...w)=>w.some(x=>t.includes(x));
-  if(has("승인")){
-    if(demoStep.kind==="msg") return {type:"done",message:"디자인컨셉 팀 단톡에 보냈어요. 답장이 오면 바로 알려 드릴게요.",done:{title:"공지를 보냈어요",sub:"디자인컨셉 팀 단톡 (3명)"}};
-    if(demoStep.kind==="task") return {type:"done",message:"수고했어요! 3단계 끝나면 '다 했어'라고 말해 주세요.",done:{title:"영상 과제 계획을 등록했어요",sub:"오늘 14:00 3단계 · 내일 14:00 4단계 알림"}};
-    return {type:"done",message:"캘린더에 넣었어요. 4시에 면담 자료 챙기라고 알려 드릴게요.",done:{title:"내일 오후 4:30 교수님 면담",sub:"연구동 302호 · 30분 전 알림"},followups:["내일 뭐 있어?"]};
-  }
-  if(has("면담")){demoStep.kind="meet";return {type:"choices",message:"3시는 3D 수업과 30분 겹쳐요. 두 가지로 준비했어요.",choices:[{label:"A · 요청대로",title:"오후 3시로 잡기",reason:"3D 컴퓨터그래픽스 수업과 30분 겹쳐요"},{label:"B · 챙이 제안",title:"오후 4시 30분으로 잡기",reason:"수업이 끝난 뒤라 겹치는 일정이 없어요"}]};}
-  if(has("A로 할게")&&demoStep.kind==="meet") return {type:"choices",message:"3시는 수업과 겹쳐서 늦을 수 있어요. 그래도 3시로 잡을까요?",choices:[{label:"A · 요청대로",title:"그래도 3시로",reason:"수업 중간에 나와야 해요"},{label:"B · 챙이 제안",title:"4시 30분으로 바꾸기",reason:"수업 끝나고 바로 갈 수 있어요"}]};
-  if(has("B로 할게")&&demoStep.kind==="meet") return {type:"ask",message:"좋아요, 내일 오후 4시 30분으로 할게요. 어디서 만나요?",options:["연구동 302호","교수님 연구실","온라인(줌)"]};
-  if(demoStep.kind==="meet"&&has("302","연구실","온라인","줌")) return {type:"confirm",message:"이대로 등록할까요? 밖으로 나가는 일이라 먼저 물어볼게요.",confirm:{title:"이대로 등록할까요?",rows:[{label:"일정",value:"교수님 면담"},{label:"날짜",value:"12월 8일 화요일"},{label:"시간",value:"오후 4시 30분"},{label:"장소",value:t.replace(/.*\(|\)/g,"")}],action:"등록하기"}};
-  if(has("과제")&&has("다 하지","나눠","언제")){demoStep.kind="task";return {type:"choices",message:"남은 건 두 단계예요. 오늘 저녁 6시에 알바가 있어서 두 가지로 준비했어요.",choices:[{label:"A · 요청대로",title:"오늘 한 번에 끝내기",reason:"6시간 필요 · 저녁 알바와 겹쳐요"},{label:"B · 챙이 제안",title:"오늘 3단계, 내일 4단계",reason:"하루 2시간씩 · 마감 전날 끝나요"}]};}
-  if(demoStep.kind==="task"&&has("B로 할게","A로 할게")) return {type:"confirm",message:"이렇게 나눠 둘게요. 시간을 캘린더에 넣을까요?",confirm:{title:"과제 시간을 잡을까요?",rows:[{label:"오늘 14:00",value:"3단계 · 타이포·화면 전환"},{label:"내일 19:00",value:"4단계 · 음악 싱크·렌더"},{label:"마감",value:"12월 9일 수 23:59"}],action:"등록하기"}};
-  if(has("내일")) return {type:"answer",message:"내일은 일정이 3개예요. 1시부터 쉬는 틈이 거의 없어서, 히라가나 과제는 오늘 미리 해 두면 좋아요.",card:{title:"12월 8일 화요일 · 일정 3개",items:[{time:"13:00",title:"점심 · 팀플 회의",sub:"학생회관"},{time:"14:00",title:"3D 컴퓨터그래픽스",sub:"본관 504호"},{time:"17:30",title:"일본어 튜터링",sub:"도서관 스터디룸"}],note:"히라가나 과제 마감 · 밤 9시"},followups:["내일 오후 3시에 교수님 면담 잡아줘"]};
-  if(has("공지","단톡")){demoStep.kind="msg";return {type:"confirm",message:"이렇게 써 봤어요. 밖으로 나가는 메시지라 보내기 전에 꼭 확인해 주세요.",confirm:{title:"이대로 보낼까요?",rows:[{label:"받는 곳",value:"디자인컨셉 팀 단톡 (3명)"}],draft:"금요일(12/11) 오후 2시, 학생회관 스터디룸에서 팀플 회의해요! 프로세스북 초안 각자 챙겨 와 주세요.",action:"보내기"}};}
-  if(has("빈 시간","비어")) return {type:"answer",message:"오늘은 오후 2시부터 4시까지 비어 있어요. 영상 과제 3단계를 하기 딱 좋아요.",card:{title:"12월 7일 월요일 · 오늘",items:[{time:"10:30",title:"디자인컨셉",sub:"예술관 301호"},{time:"14:00",title:"비어 있음 (2시간)",sub:"영상 과제 3단계 추천"},{time:"18:00",title:"카페 알바",sub:"정문 앞 카페"}]},followups:["영상 과제 언제 다 하지? 수요일 마감이야"]};
-  return {type:"answer",message:"지금은 체험 모드라 정해진 부탁만 할 수 있어요. 설정에서 Gemini 키를 넣으면 무엇이든 답해 드릴게요.",followups:QUICK.slice(1,4)};
-}
-
-/* ================= 이벤트 ================= */
 function updSend(){$("#chatSend").classList.toggle("on",!!$("#chatInput").value.trim());$("#homeSend").classList.toggle("on",!!$("#homeInput").value.trim());}
-document.querySelectorAll("[data-chips]").forEach(box=>{QUICK.forEach((q,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=QUICK_LABEL[i];b.onclick=()=>{ if(q==="__AR__") return openAR(); if(box.closest("#home")) openChat(q); else send(q); };box.appendChild(b);});});
 $("#homeChar").onclick=()=>openChat();
 $("#homeInput").addEventListener("input",updSend);$("#chatInput").addEventListener("input",updSend);
-$("#homeInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){const v=e.target.value;e.target.value="";updSend();openChat(v.trim()||null);}});
-$("#homeSend").onclick=()=>{const v=$("#homeInput").value;$("#homeInput").value="";updSend();openChat(v.trim()||null);};
-$("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){send(e.target.value);}});
+$("#homeInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){const v=e.target.value.trim();e.target.value="";updSend();openChat(v||null);}});
+$("#homeSend").onclick=()=>{const v=$("#homeInput").value.trim();$("#homeInput").value="";updSend();openChat(v||null);};
+$("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing)send(e.target.value);});
 $("#chatSend").onclick=()=>send($("#chatInput").value);
-$("#back").onclick=()=>show("home");
+$("#back").onclick=()=>go("home");
 $("#newChat").onclick=()=>{if(busy)return;history=[];demoStep={};greet();};
 $("#bell").onclick=()=>openChat("오늘 빈 시간 알려줘");
-document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
-  const k=t.dataset.tab;
-  if(k==="chat") return openChat();
-  if(k==="set") return openSheet();
-  if(k==="cal") return openChat("내일 뭐 있어?");
-  if(k==="todo") return openChat("영상 과제 언제 다 하지? 수요일 마감이야");
-});
+
+/* ================= Gemini 키 시트 ================= */
 function openSheet(){$("#keyInput").value=apiKey;$("#dim").classList.add("on");$("#keySheet").classList.add("on");}
 function closeSheet(){$("#dim").classList.remove("on");$("#keySheet").classList.remove("on");stopListen();}
 $("#dim").onclick=closeSheet;
-$("#keySave").onclick=()=>{apiKey=$("#keyInput").value.trim();store.set("chaengi_key",apiKey||null);closeSheet();toast(apiKey?"Gemini와 연결했어요":"체험 모드로 돌아왔어요");$("#demoTag").style.display=apiKey?"none":"block";};
+$("#keySave").onclick=()=>{apiKey=$("#keyInput").value.trim();store.set("chaengi_key",apiKey||null);store.set("chaengi_model2",null);closeSheet();toast(apiKey?"Gemini와 연결했어요":"체험 모드로 돌아왔어요");$("#demoTag").style.display=apiKey?"none":"block";renderSet();};
 $("#keyClear").onclick=()=>{$("#keyInput").value="";};
 
-/* 음성 입력 */
+/* ================= 음성 입력 ================= */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null;
 function stopListen(){try{rec&&rec.stop();}catch(e){} $("#listen").classList.remove("on");}
-document.querySelectorAll("[data-mic]").forEach(m=>m.onclick=()=>{
+$$("[data-mic]").forEach(m=>m.onclick=()=>{
   if(!SR){toast("이 브라우저는 음성 입력을 지원하지 않아요");return;}
   const fromHome=!!m.closest("#home");
   rec=new SR();rec.lang="ko-KR";rec.interimResults=true;
   avatar($("#listenAv"),"idle");$("#listenTxt").textContent="말씀해 주세요";$("#dim").classList.add("on");$("#listen").classList.add("on");
-  let final="";
-  rec.onresult=e=>{let s="";for(const r of e.results){s+=r[0].transcript;}$("#listenTxt").textContent=`"${s}"`;if(e.results[e.results.length-1].isFinal)final=s;};
+  let fin="";
+  rec.onresult=e=>{let s="";for(const r of e.results)s+=r[0].transcript;$("#listenTxt").textContent=`"${s}"`;if(e.results[e.results.length-1].isFinal)fin=s;};
   rec.onerror=()=>{};
-  rec.onend=()=>{$("#listen").classList.remove("on");$("#dim").classList.remove("on");if(final.trim()){fromHome?openChat(final.trim()):send(final.trim());}};
+  rec.onend=()=>{$("#listen").classList.remove("on");$("#dim").classList.remove("on");if(fin.trim()){fromHome?openChat(fin.trim()):send(fin.trim());}};
   rec.start();
 });
 $("#listenStop").onclick=()=>stopListen();
-
-
 
 /* ===== iPhone 진짜 AR (AR Quick Look + USDZ) ===== */
 const USDZ={idle:"챙이_기본",thinking:"챙이_생각중",confirm:"챙이_확인요청",done:"챙이_완료"};
@@ -529,7 +862,7 @@ $("#ar3d").addEventListener("click",e=>{
 });
 
 /* ================= AR 브리핑 ================= */
-let arStream=null, arTimer=null, arVoiceOn=true, arHist=[];
+let arStream=null, arTimer=null, arVoiceOn=S.voice, arHist=[];
 const BRIEF={title:"좋은 아침이에요, 호성님!",text:"오늘은 10시 30분 디자인컨셉 수업과 6시 알바가 있어요. 영상 과제는 오늘 3단계만 하면 돼요."};
 function speak(t){ if(!arVoiceOn||!window.speechSynthesis) return; try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=1.05;speechSynthesis.speak(u);}catch(e){} }
 function arSetChar(state){ $("#arCharImg").src=`assets/${state}.gif`; }
@@ -597,7 +930,7 @@ async function arQuestion(q){
 function closeAR(){
   clearTimeout(arTimer); try{speechSynthesis.cancel();}catch(e){}
   if(arStream){arStream.getTracks().forEach(t=>t.stop());arStream=null;}
-  show("home");
+  go("home");
 }
 $("#arClose").onclick=closeAR;
 $("#arVoice").onclick=()=>{arVoiceOn=!arVoiceOn;$("#arVoice").style.opacity=arVoiceOn?1:.45;if(!arVoiceOn)try{speechSynthesis.cancel();}catch(e){};toast(arVoiceOn?"목소리로 읽어 줄게요":"읽어주기를 껐어요");};
@@ -619,9 +952,10 @@ $("#arMic").onclick=()=>{
   c.addEventListener("pointerup",()=>{drag=false;c.style.transition="";});
 })();
 
-/* 시작 */
-const h=new Date().getHours(); $("#hello").textContent=(h<11?"좋은 아침이에요":h<18?"좋은 오후예요":"좋은 저녁이에요")+", 호성님";
-setState("idle");
+
+/* ================= 시작 ================= */
+renderPerm(); syncToggles(); renderHome();
+setTimeout(()=>{ go(store.get("chaengi_onboarded")?"home":"ob1"); },1600);
 </script>
 </body>
 </html>
