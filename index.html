@@ -724,8 +724,8 @@ async function askGemini(hist){
 }
 function applyAdd(a){
   if(!a||!a.kind) return;
-  if(a.kind==="event"&&a.title){const d=(String(a.date||"").match(/12\/\d+/)||["12/8"])[0];(D.events[d]=D.events[d]||[]).push({s:a.start||"09:00",e:a.end||"",t:a.title,p:a.place||"",k:"new"});}
-  if(a.kind==="task"&&a.title){D.tasks.push({t:a.title,due:a.due||"12/11 18:00",cat:["과제","팀플","개인"].includes(a.cat)?a.cat:"과제",pct:0,note:"챙이가 추가함"});}
+  if(a.kind==="event"&&a.title){const d=(String(a.date||"").match(/12\/\d+/)||["12/8"])[0];const L=(D.events[d]=D.events[d]||[]);if(L.some(e=>e.t===a.title&&e.s===(a.start||"09:00")))return;L.push({s:a.start||"09:00",e:a.end||"",t:a.title,p:a.place||"",k:"new"});}
+  if(a.kind==="task"&&a.title){if(D.tasks.some(t=>t.t===a.title))return;D.tasks.push({t:a.title,due:a.due||"12/11 18:00",cat:["과제","팀플","개인"].includes(a.cat)?a.cat:"과제",pct:0,note:"챙이가 추가함"});}
   saveD();
 }
 
@@ -971,6 +971,9 @@ $("#arMic").onclick=()=>{
 
 
 /* ================= 시작 ================= */
+/* 열 때마다 시연용 처음 상태로: 시간표는 '불러오기'를 눌러야 나오고, 지난 테스트로 쌓인 일정은 지운다 */
+S.tt=false; saveS();
+D=JSON.parse(JSON.stringify(DATA_DEF)); saveD();
 renderPerm(); syncToggles(); renderHome();
 setTimeout(()=>{ go("ob1"); },1600);
 </script>
