@@ -170,6 +170,8 @@ input{font:inherit}
 .ar-hint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);color:#fff;font-size:12px;opacity:.85;z-index:4;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 
 .ar3d{position:absolute;left:18px;right:18px;bottom:96px;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:22px;background:rgba(255,255,255,.95);text-decoration:none;color:var(--navy)}
+#ar3d{position:absolute;inset:0;z-index:1;display:flex;align-items:center;padding:10px;border-radius:22px}
+.ar3d span{position:relative;z-index:2;pointer-events:none;margin-left:56px}
 .ar3d img{width:44px;height:44px;border-radius:50%;background:var(--sub);object-fit:cover;object-position:50% 12%}
 .ar3d b{display:block;font-size:15px}.ar3d small{font-size:12px;color:var(--gray)}
 .ar3d:after{content:"›";margin-left:auto;font-size:26px;color:var(--deep);line-height:1}
@@ -474,7 +476,7 @@ body.calm .glow{display:none}
     <div class="finding" id="arFinding"><div class="avatar" id="arFindAv" style="--d:36px"></div>평평한 곳 찾는 중…<div class="bar"><i id="arBar"></i></div></div>
     <div class="ar-ui" id="arUI"></div>
     <div class="ar-char" id="arChar"><img id="arCharImg" src="assets/idle.gif" alt="챙이"></div>
-    <a class="ar3d" id="ar3d" rel="ar" href="assets/챙이_기본.usdz"><img id="ar3dImg" src="assets/idle_s.gif" alt="3D 챙이"><span><b>책상 위에 3D 챙이 부르기</b><small>iPhone 카메라로 진짜 AR</small></span></a>
+    <div class="ar3d" id="ar3dBox"><a id="ar3d" rel="ar" href="assets/%EC%B1%99%EC%9D%B4_%EA%B8%B0%EB%B3%B8.usdz"><img id="ar3dImg" src="assets/idle_s.gif" alt="3D 챙이"></a><span><b>책상 위에 3D 챙이 부르기</b><small>iPhone 카메라로 진짜 AR</small></span></div>
     <div class="ar-hint" id="arHint" style="display:none">챙이를 끌어서 옮길 수 있어요</div>
     <div class="ar-bottom" id="arBottom" style="display:none">
       <button class="ar-chip" id="arC1">오늘 일정 보기</button>
@@ -852,7 +854,7 @@ function setAR3D(state,title,sub,cta,onTap){
   const a=$("#ar3d"); const q=new URLSearchParams();
   q.set("allowsContentScaling","1");
   if(title){q.set("checkoutTitle",title);q.set("checkoutSubtitle",sub||"");q.set("callToAction",cta||"대화하기");}
-  a.href=`assets/${USDZ[state]}.usdz#${q.toString().replace(/\+/g,"%20")}`;
+  a.href=`assets/${encodeURIComponent(USDZ[state].normalize("NFC"))}.usdz#${q.toString().replace(/\+/g,"%20")}`;
   $("#ar3dImg").src=`assets/${state}_s.gif`; ar3dTap=onTap||null;
 }
 $("#ar3d").addEventListener("message",e=>{ if(e.data==="_apple_ar_quicklook_button_tapped"&&ar3dTap) ar3dTap(); },false);
