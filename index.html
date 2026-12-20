@@ -392,7 +392,6 @@ body.calm .glow{display:none}
       <div class="sec-t">챙이</div>
       <div class="group">
         <button class="li" data-go="chset"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><div class="tx"><b>챙이 설정</b><small>말투 · 알림 · 움직임</small></div><span class="chev">›</span></button>
-        <button class="li" id="openKey"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg><div class="tx"><b>Gemini 연결</b><small id="keyState">체험 모드</small></div><span class="chev">›</span></button>
         <button class="li" data-go="ob4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div class="tx"><b>연결된 캘린더</b><small>학교 시간표 · 수업 5개</small></div><span class="chev">›</span></button>
       </div>
       <div class="sec-t">알림</div>
@@ -464,7 +463,7 @@ body.calm .glow{display:none}
       <div><div class="name">챙이</div><div class="st"><i id="stDot"></i><span id="stTxt">대기 중</span></div></div>
       <button class="pill-btn" id="newChat">새 대화</button>
     </div>
-    <span class="demo-tag" id="demoTag">체험 모드 · 설정에서 Gemini 키를 넣으면 진짜로 대답해요</span>
+    <span id="demoTag" hidden></span>
     <div id="msgs"></div>
     <div class="chips" data-chips style="padding-top:6px"></div>
     <div class="inputbar">
@@ -502,7 +501,7 @@ body.calm .glow{display:none}
   <div class="dim" id="dim"></div>
   <div class="sheet" id="keySheet">
     <div class="grab"></div>
-    <h3>Gemini 연결하기</h3>
+    <h3>챙이 연결 (발표자용)</h3>
     <p>챙이가 진짜로 대답하려면 Gemini API 키가 필요해요.<br><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료로 만들 수 있어요.<br>키는 이 기기 브라우저에만 저장되고, 다른 곳으로 보내지지 않아요.</p>
     <div class="field"><input id="keyInput" type="password" placeholder="API 키 붙여넣기" autocomplete="off"></div>
     <div class="row2"><button class="b2 sec" id="keyClear">지우기</button><button class="b2 pri" id="keySave">저장하기</button></div>
@@ -633,7 +632,7 @@ $("#todoAdd").onclick=()=>openChat("할 일 하나 추가해줘");
 
 /* ================= 설정 ================= */
 function syncToggles(){$$("[data-set]").forEach(b=>b.classList.toggle("on",!!S[b.dataset.set]));document.body.classList.toggle("big",!!S.big);document.body.classList.toggle("calm",!!S.calm);}
-function renderSet(){$("#setName").textContent=S.name;$("#setSchool").textContent=S.school;$("#keyState").textContent=apiKey?"연결됨 · 진짜로 대답해요":"체험 모드 · 키를 넣으면 진짜로 대답해요";syncToggles();}
+function renderSet(){$("#setName").textContent=S.name;$("#setSchool").textContent=S.school;syncToggles();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-set]");if(!b)return;const k=b.dataset.set;S[k]=!S[k];saveS();syncToggles();if(k==="voice")toast(S.voice?"목소리로 읽어 줄게요":"읽어주기를 껐어요");});
 const TONE={simple:["다정하고 간단하게","말해요"],detail:["차근차근 자세하게","설명해요"],friend:["친구처럼 편하게","반말로 말해"]};
 function renderChset(){
@@ -644,7 +643,8 @@ $("#toneBtns").addEventListener("click",e=>{const b=e.target.closest("[data-tone
 $("#freq").addEventListener("input",e=>{S.freq=+e.target.value;saveS();$("#toneSub").textContent=`${TONE[S.tone][1]} · 하루 알림 ${S.freq}개까지`;});
 $("#previewAR").onclick=()=>openAR();
 $("#resetData").onclick=()=>{D=JSON.parse(JSON.stringify(DATA_DEF));saveD();history=[];demoStep={};$("#msgs").innerHTML="";toast("예시 상태로 되돌렸어요");};
-$("#openKey").onclick=()=>openSheet();
+/* 숨은 연결: 설정의 프로필 카드를 5번 연속 누르면 키 창이 열려요 */
+(()=>{let n=0,t;$("#setName").closest(".group").addEventListener("click",()=>{n++;clearTimeout(t);t=setTimeout(()=>n=0,1500);if(n>=5){n=0;openSheet();}});})();
 
 /* ================= 챙이 두뇌 (Gemini) ================= */
 const MODELS=["gemini-3.6-flash","gemini-3.5-flash-lite","gemini-flash-latest","gemini-2.5-flash"];
@@ -712,15 +712,15 @@ async function askGemini(hist){
         lastErr="parse"; continue;            // 답이 잘리면 한 번 더 넉넉하게
       }
       const j=await r.json().catch(()=>({})); lastErr=`${r.status} ${j.error?.message||""}`.trim();
-      if(r.status===400&&/API key/i.test(lastErr)) throw new Error("API 키가 올바르지 않아요. 설정 → Gemini 연결에서 다시 넣어 주세요.");
-      if(r.status===403) throw new Error("이 키로는 Gemini를 쓸 수 없어요. AI Studio에서 키를 다시 확인해 주세요.");
+      if(r.status===400&&/API key/i.test(lastErr)) throw new Error("연결 정보가 올바르지 않아요.");
+      if(r.status===403) throw new Error("지금은 연결할 수 없어요.");
       if(r.status===400&&think) continue;
       break;
     }
     if(lastErr!=="parse"&&!/^(404|429|500|503|400)/.test(lastErr)) break;
   }
   if(lastErr==="parse") return {type:"answer",message:"음, 제가 말을 잘 정리하지 못했어요. 다시 한 번 말해 주실래요?"};
-  throw new Error(/429/.test(lastErr)?"요청이 몰려서 잠깐 쉬어야 해요. 1분 뒤에 다시 해 주세요.":"Gemini 연결 오류: "+lastErr);
+  throw new Error(/429/.test(lastErr)?"요청이 몰려서 잠깐 쉬어야 해요. 1분 뒤에 다시 해 주세요.":"잠깐 연결이 불안정해요. 다시 한 번 말해 주세요.");
 }
 function applyAdd(a){
   if(!a||!a.kind) return;
@@ -748,7 +748,7 @@ function demo(t){
   if(has("내일")){const l=D.events["12/8"]||[];return {type:"answer",message:`내일은 일정이 ${l.length}개예요. 1시부터 쉬는 틈이 거의 없어서, 히라가나 과제는 오늘 미리 해 두면 좋아요.`,card:{title:`12월 8일 화요일 · 일정 ${l.length}개`,items:l.slice().sort((a,b)=>a.s.localeCompare(b.s)).map(e=>({time:e.s,title:e.t,sub:e.p})),note:"히라가나 과제 마감 · 밤 9시"}};}
   if(has("공지","단톡")){demoStep.kind="msg";return {type:"confirm",message:"이렇게 써 봤어요. 밖으로 나가는 메시지라 보내기 전에 꼭 확인해 주세요.",confirm:{title:"이대로 보낼까요?",rows:[{label:"받는 곳",value:"디자인컨셉 팀 단톡 (3명)"}],draft:"금요일(12/11) 오후 2시, 학생회관 스터디룸에서 팀플 회의해요! 프로세스북 초안 각자 챙겨 와 주세요.",action:"보내기"}};}
   if(has("빈 시간","비어")) return {type:"answer",message:"오늘은 오후 2시부터 4시까지 비어 있어요. 영상 과제 3단계를 하기 딱 좋아요.",card:{title:"12월 7일 월요일 · 오늘",items:[{time:"10:30",title:"디자인컨셉",sub:"예술관 301호"},{time:"14:00",title:"비어 있음 (2시간)",sub:"영상 과제 3단계 추천"},{time:"18:00",title:"카페 알바",sub:"정문 앞 카페"}]},followups:["영상 과제 언제 다 하지? 수요일 마감이야"]};
-  return {type:"answer",message:"지금은 체험 모드라 정해진 부탁만 할 수 있어요. 설정 → Gemini 연결에서 키를 넣으면 무엇이든 답해 드릴게요.",followups:["내일 뭐 있어?","오늘 빈 시간 알려줘"]};
+  return {type:"answer",message:"그 부탁은 아직 준비 중이에요. 아래 부탁 중에 골라 주시면 바로 챙겨 드릴게요.",followups:["내일 뭐 있어?","오늘 빈 시간 알려줘"]};
 }
 
 /* ================= 대화 화면 ================= */
@@ -759,7 +759,7 @@ const ST={idle:["대기 중","#34B27B"],thinking:["생각 중","#FFC24B"],confir
 function setState(s){avatar($("#headAv"),s);$("#stTxt").textContent=ST[s][0];$("#stDot").style.background=ST[s][1];}
 let currentFace="idle";
 function openChat(text){show("chat");if(!$("#msgs").children.length)greet();setTimeout(()=>{if(text)send(text);},250);}
-function greet(){$("#msgs").innerHTML=`<div class="day">오늘 · 12월 7일 월요일</div>`;currentFace="idle";setState("idle");botRow(`안녕하세요, ${nick()}. 무엇을 챙겨 드릴까요?`,true);$("#demoTag").style.display=apiKey?"none":"block";}
+function greet(){$("#msgs").innerHTML=`<div class="day">오늘 · 12월 7일 월요일</div>`;currentFace="idle";setState("idle");botRow(`안녕하세요, ${nick()}. 무엇을 챙겨 드릴까요?`,true);}
 function scrollDown(){const m=$("#msgs");requestAnimationFrame(()=>m.scrollTop=m.scrollHeight);}
 function userRow(t){const r=document.createElement("div");r.className="row me";r.innerHTML=`<div class="bubble">${esc(t)}</div>`;$("#msgs").appendChild(r);scrollDown();}
 function speakChat(t){if(!S.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ko-KR";u.rate=1.08;speechSynthesis.speak(u);}catch(e){}}
@@ -843,7 +843,7 @@ $("#bell").onclick=()=>openChat("오늘 빈 시간 알려줘");
 function openSheet(){$("#keyInput").value=apiKey;$("#dim").classList.add("on");$("#keySheet").classList.add("on");}
 function closeSheet(){$("#dim").classList.remove("on");$("#keySheet").classList.remove("on");stopListen();}
 $("#dim").onclick=closeSheet;
-$("#keySave").onclick=()=>{apiKey=$("#keyInput").value.trim();store.set("chaengi_key",apiKey||null);store.set("chaengi_model2",null);closeSheet();toast(apiKey?"Gemini와 연결했어요":"체험 모드로 돌아왔어요");$("#demoTag").style.display=apiKey?"none":"block";renderSet();};
+$("#keySave").onclick=()=>{apiKey=$("#keyInput").value.trim();store.set("chaengi_key",apiKey||null);store.set("chaengi_model2",null);closeSheet();toast(apiKey?"연결했어요":"연결을 껐어요");renderSet();};
 $("#keyClear").onclick=()=>{$("#keyInput").value="";};
 
 /* ================= 음성 입력 ================= */
